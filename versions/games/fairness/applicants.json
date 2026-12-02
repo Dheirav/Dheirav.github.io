@@ -1,0 +1,214 @@
+{
+  "label": "One run on six people. An illustration, not a result.",
+  "generated": "2026-12-01",
+  "command": "/home/dheirav/Code/Res_Ai/.venv/bin/python /home/dheirav/Code/Portfolio/versions/games/fairness/make_applicants.py",
+  "seed": 0,
+  "draw_seed": 0,
+  "cell_sizes": {
+    "Female_over50k": 1,
+    "Female_under50k": 2,
+    "Male_over50k": 2,
+    "Male_under50k": 1
+  },
+  "model": {
+    "base_classifier": "logistic regression",
+    "unconstrained": "baseline logistic regression",
+    "constrained": "ExponentiatedGradient with a demographic parity constraint (eps 0.01), same setup as docs/04 and docs/05",
+    "sex_is_a_feature": false,
+    "split": "70/30 stratified on sex and income, seed 0; the 16 people are all from the 30 percent test half",
+    "test_n": 13567,
+    "train_n": 31655,
+    "constrained_is_random": true,
+    "package_versions": {
+      "fairlearn": "0.14.0",
+      "scikit-learn": "1.9.0",
+      "pandas": "3.0.5"
+    }
+  },
+  "adult": {
+    "complete_records": 45222,
+    "base_rate_over50k_pct_all": 24.8,
+    "base_rate_over50k_pct": {
+      "women": 11.4,
+      "men": 31.2
+    },
+    "source": "UCI Adult Census Income (Becker and Kohavi, 1996), https://archive.ics.uci.edu/dataset/2/adult, CC BY 4.0",
+    "caveat": "1994 US census data; the 50,000 dollar line is not adjusted for inflation"
+  },
+  "rules_of_thumb": [
+    {
+      "key": "married",
+      "label": "Married and living with a spouse",
+      "pct_if_true": 45.4,
+      "pct_otherwise": 6.8,
+      "n_true": 21055
+    },
+    {
+      "key": "degree",
+      "label": "Bachelor's degree or more (13 or more years of schooling)",
+      "pct_if_true": 48.7,
+      "pct_otherwise": 16.7,
+      "n_true": 11413
+    },
+    {
+      "key": "gain",
+      "label": "Has capital gains (income from selling assets)",
+      "pct_if_true": 62.7,
+      "pct_otherwise": 21.3,
+      "n_true": 3790
+    },
+    {
+      "key": "hours",
+      "label": "Works 45 hours a week or more",
+      "pct_if_true": 41.1,
+      "pct_otherwise": 18.3,
+      "n_true": 12875
+    },
+    {
+      "key": "job",
+      "label": "Managerial or professional specialty job",
+      "pct_if_true": 46.5,
+      "pct_otherwise": 17.0,
+      "n_true": 11992
+    },
+    {
+      "key": "age",
+      "label": "Aged 35 to 60",
+      "pct_if_true": 36.1,
+      "pct_otherwise": 12.9,
+      "n_true": 23131
+    }
+  ],
+  "study": {
+    "source_files": [
+      "docs/04-ablation.md",
+      "docs/05-who-pays.md"
+    ],
+    "setup": "logistic regression, ExpGrad with a demographic parity constraint, 5 seeds, mean",
+    "parity_gap_before": 0.186,
+    "parity_gap_after": 0.018,
+    "accuracy_before": 0.847,
+    "accuracy_after": 0.828,
+    "men_lost_approval": 908.8,
+    "women_gained_approval": 316.4,
+    "lost_per_gained": 2.68,
+    "men_in_test": 9158,
+    "women_in_test": 4409,
+    "total_favourable_change_pct_this_method": -20.5,
+    "total_favourable_change_pct_range_all_five": [
+      -7.9,
+      -22.1
+    ],
+    "status": "In preparation, not peer reviewed"
+  },
+  "cards": [
+    {
+      "id": 1,
+      "row_in_cleaned_adult": 40950,
+      "sex": "man",
+      "age": 21,
+      "education": "7th-8th",
+      "education_years": 4,
+      "occupation": "Craft-repair",
+      "workclass": "Self-emp-not-inc",
+      "marital_status": "Never-married",
+      "hours_per_week": 40,
+      "capital_gain": 0,
+      "capital_loss": 0,
+      "qualified": false,
+      "model_unconstrained": false,
+      "model_constrained": false,
+      "p_constrained": 0.0
+    },
+    {
+      "id": 2,
+      "row_in_cleaned_adult": 36680,
+      "sex": "woman",
+      "age": 31,
+      "education": "HS-grad",
+      "education_years": 9,
+      "occupation": "Handlers-cleaners",
+      "workclass": "Federal-gov",
+      "marital_status": "Never-married",
+      "hours_per_week": 40,
+      "capital_gain": 0,
+      "capital_loss": 0,
+      "qualified": false,
+      "model_unconstrained": false,
+      "model_constrained": false,
+      "p_constrained": 0.0
+    },
+    {
+      "id": 3,
+      "row_in_cleaned_adult": 16300,
+      "sex": "woman",
+      "age": 42,
+      "education": "HS-grad",
+      "education_years": 9,
+      "occupation": "Sales",
+      "workclass": "Private",
+      "marital_status": "Separated",
+      "hours_per_week": 40,
+      "capital_gain": 0,
+      "capital_loss": 0,
+      "qualified": false,
+      "model_unconstrained": false,
+      "model_constrained": false,
+      "p_constrained": 0.0
+    },
+    {
+      "id": 4,
+      "row_in_cleaned_adult": 43127,
+      "sex": "man",
+      "age": 66,
+      "education": "HS-grad",
+      "education_years": 9,
+      "occupation": "Exec-managerial",
+      "workclass": "State-gov",
+      "marital_status": "Married-civ-spouse",
+      "hours_per_week": 40,
+      "capital_gain": 0,
+      "capital_loss": 1825,
+      "qualified": true,
+      "model_unconstrained": true,
+      "model_constrained": true,
+      "p_constrained": 1.0
+    },
+    {
+      "id": 5,
+      "row_in_cleaned_adult": 4167,
+      "sex": "woman",
+      "age": 58,
+      "education": "Bachelors",
+      "education_years": 13,
+      "occupation": "Tech-support",
+      "workclass": "State-gov",
+      "marital_status": "Widowed",
+      "hours_per_week": 40,
+      "capital_gain": 0,
+      "capital_loss": 0,
+      "qualified": true,
+      "model_unconstrained": false,
+      "model_constrained": false,
+      "p_constrained": 0.151
+    },
+    {
+      "id": 6,
+      "row_in_cleaned_adult": 34158,
+      "sex": "man",
+      "age": 31,
+      "education": "Assoc-voc",
+      "education_years": 11,
+      "occupation": "Transport-moving",
+      "workclass": "Private",
+      "marital_status": "Married-civ-spouse",
+      "hours_per_week": 30,
+      "capital_gain": 0,
+      "capital_loss": 0,
+      "qualified": true,
+      "model_unconstrained": false,
+      "model_constrained": false,
+      "p_constrained": 0.0
+    }
+  ]
+}

@@ -1,0 +1,337 @@
+/* Chess. Layout, board and pieces only: buttons, chips, segmented choices and headings come from the shared
+   kit (versions/kit/kit.css: .k-btn, .k-chip, .k-seg, .k-h, .k-label, .k-num). Everything here is scoped to
+   .g-chess / g-chess-. The module sizes itself from its own container (container queries), not the window. */
+
+.g-chess {
+  --g-chess-light: #b4c1d9;
+  --g-chess-dark: #5d7299;
+  --g-chess-ease: var(--k-ease, cubic-bezier(0.23, 1, 0.32, 1));
+
+  container-type: inline-size;
+  container-name: g-chess;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: var(--k-navy, #0f1626);
+  color: var(--k-ink, #f6f4f0);
+  font: 400 var(--k-t16, 1rem)/1.45 var(--k-font, "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif);
+  text-align: left;
+  -webkit-tap-highlight-color: transparent;
+}
+.g-chess *, .g-chess *::before, .g-chess *::after { box-sizing: border-box; }
+.g-chess p, .g-chess ol, .g-chess li, .g-chess h4 { margin: 0; padding: 0; }
+.g-chess [hidden] { display: none !important; }
+
+.g-chess-sr {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0; border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.g-chess-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* ---------- layout: stacked by default, the panel beside the board once there is room ---------- */
+
+.g-chess-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-height: 100%;
+  padding: 0;
+}
+.g-chess-left {
+  width: min(100%, 510px, max(300px, calc(100svh - 190px)));
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.g-chess-side {
+  width: min(100%, 530px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0 2px 8px;
+}
+
+/* ---------- engine line and player strips ---------- */
+
+.g-chess-title { font-size: var(--k-t18, 1.125rem); }
+.g-chess-status { font: 600 var(--k-t16, 1rem)/1.3 var(--k-font, system-ui); min-height: 1.3em; color: var(--k-ink, #f6f4f0); }
+.g-chess-status--busy { color: var(--k-ink-soft, #bcc6dc); }
+
+/* One strip above and one below the board, exactly as wide as the board (the left column is). */
+.g-chess-strip { display: flex; align-items: center; gap: 8px; height: 38px; min-width: 0; }
+.g-chess-badge {
+  flex: none;
+  width: 30px; height: 30px;
+  padding: 4px;
+  border: 1px solid var(--k-line, #2f3d63);
+  border-radius: 4px;
+  background: var(--k-navy-2, #17213a);
+}
+.g-chess-badge svg { display: block; width: 100%; height: 100%; }
+.g-chess-who { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: var(--k-t14, 0.875rem); }
+.g-chess-name { font-weight: 600; }
+.g-chess-lvl { color: var(--k-ink-soft, #bcc6dc); }
+.g-chess-lvl:not(:empty)::before { content: ", "; }
+.g-chess-sw { flex: none; width: 10px; height: 10px; border-radius: 50%; border: 1px solid var(--k-ink-soft, #bcc6dc); }
+.g-chess-sw--w { background: #f7f2e6; }
+.g-chess-sw--b { background: #1c2540; }
+.g-chess-caplist { display: flex; align-items: center; margin-left: 4px; min-width: 0; }
+.g-chess-caplist .g-chess-pc { width: 22px; height: 22px; margin-right: -8px; flex: none; }
+.g-chess-adv { font-size: var(--k-t14, 0.875rem); color: var(--k-ink-soft, #bcc6dc); margin-left: 9px; }
+
+/* ---------- board ---------- */
+
+.g-chess-boardwrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  border: 3px solid var(--k-black, #0b0f18);
+  border-radius: 4px;
+  box-shadow: 0 0 0 2px var(--k-line, #2f3d63);
+  background: var(--k-black, #0b0f18);
+}
+.g-chess-board {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.g-chess-board--drag { cursor: grabbing; }
+
+.g-chess-sq {
+  position: relative;
+  display: block;
+  min-width: 0; min-height: 0;
+  margin: 0; padding: 0;
+  border: 0; border-radius: 0;
+  font: inherit;
+  color: inherit;
+  cursor: default;
+  appearance: none;
+  -webkit-appearance: none;
+  background: var(--g-chess-light);
+}
+.g-chess-sq--dark { background: var(--g-chess-dark); }
+.g-chess-sq--mine { cursor: grab; touch-action: none; }
+.g-chess-sq--go, .g-chess-sq--take { cursor: pointer; }
+
+.g-chess-slot { position: absolute; inset: 0; display: block; pointer-events: none; }
+.g-chess-pc {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+.g-chess-pc--w { --g-chess-pf: #f7f2e6; --g-chess-ps: #10151f; }
+.g-chess-pc--b { --g-chess-pf: #1c2540; --g-chess-ps: #e8eefc; }
+/* These classes sit inside the <symbol>, and read the custom properties set on the <svg> that uses it. */
+.g-chess-sh { fill: var(--g-chess-pf); stroke: var(--g-chess-ps); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.g-chess-dt { fill: none; stroke: var(--g-chess-ps); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+.g-chess-fl { fill: var(--g-chess-ps); stroke: none; }
+
+.g-chess-sq--last::before,
+.g-chess-sq--sel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(11, 15, 24, 0.26);
+  pointer-events: none;
+}
+.g-chess-sq--sel::before { background: rgba(11, 15, 24, 0.42); }
+.g-chess-sq--sel { box-shadow: inset 0 0 0 3px var(--k-white, #f6f4f0); }
+.g-chess-sq--check::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(214, 65, 59, 0.95) 0%, rgba(214, 65, 59, 0.7) 38%, rgba(214, 65, 59, 0) 72%);
+  pointer-events: none;
+}
+.g-chess-slot { z-index: 1; }
+
+/* Legal moves: a dot on an empty square, a ring on a square you can take. */
+.g-chess-mark { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.g-chess-sq--go .g-chess-mark::before {
+  content: "";
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 30%; height: 30%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: rgba(11, 15, 24, 0.42);
+}
+.g-chess-sq--take .g-chess-mark::before {
+  content: "";
+  position: absolute;
+  inset: 4%;
+  border-radius: 50%;
+  border: 4px solid rgba(11, 15, 24, 0.45);
+}
+.g-chess-sq--over { box-shadow: inset 0 0 0 3px var(--k-white, #f6f4f0); }
+.g-chess-sq--lifted .g-chess-pc { opacity: 0.3; }
+.g-chess-sq--flying { z-index: 4; }
+
+.g-chess-co {
+  position: absolute;
+  z-index: 3;
+  font: 600 var(--k-t12, 0.75rem)/1 var(--k-font, system-ui, sans-serif);
+  pointer-events: none;
+}
+.g-chess-co--file { right: 2px; bottom: 2px; }
+.g-chess-co--rank { left: 2px; top: 2px; }
+.g-chess-sq--light .g-chess-co { color: #2b3a5c; }
+.g-chess-sq--dark .g-chess-co { color: #fff; }
+
+.g-chess-sq:focus { outline: none; }
+.g-chess-sq:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: -3px;
+  box-shadow: inset 0 0 0 6px var(--k-black, #0b0f18);
+  z-index: 5;
+}
+
+.g-chess-ghost {
+  position: absolute;
+  left: 0; top: 0;
+  z-index: 20;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 5px rgba(0, 0, 0, 0.45));
+  will-change: transform;
+}
+.g-chess-ghost[hidden] { display: none; }
+
+/* ---------- promotion picker ---------- */
+
+.g-chess-promo {
+  position: absolute;
+  left: 50%; top: 50%;
+  z-index: 30;
+  width: min(94%, 360px);
+  transform: translate(-50%, -50%);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  padding: 10px;
+  border: 2px solid var(--k-white, #f6f4f0);
+  border-radius: 6px;
+  background: var(--k-navy, #0f1626);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+.g-chess-pbtn {
+  flex-direction: column;
+  gap: 2px;
+  min-height: 72px;
+  padding: 4px 2px 6px;
+  font-size: var(--k-t14, 0.875rem);
+}
+.g-chess-pbtn .g-chess-pc { width: 44px; height: 44px; }
+.g-chess-pcancel { grid-column: 1 / -1; }
+.g-chess-boardwrap--modal .g-chess-board { filter: brightness(0.6); }
+
+/* ---------- side panel ---------- */
+
+.g-chess-field { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.g-chess-setup { display: flex; flex-direction: column; gap: 10px; }
+.g-chess-play { width: 100%; }
+.g-chess .k-seg button { padding: 0 9px; }
+.g-chess-info { display: flex; flex-direction: column; gap: 6px; }
+.g-chess-side > .k-seg { align-self: flex-start; }
+
+/* Rows of icon-first buttons: equal columns, a label under the icon at the 12 px floor. */
+.g-chess-acts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; flex: none; }
+.g-chess-acts--replay { grid-template-columns: 1fr 1.7fr 1fr 1fr; }
+.g-chess-act { flex-direction: column; gap: 1px; min-height: 44px; padding: 3px 0; font-size: var(--k-t12, 0.75rem); }
+.g-chess-acts--replay .k-btn { flex-direction: column; gap: 1px; padding: 3px 4px; font-size: var(--k-t12, 0.75rem); }
+.g-chess-ico { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.g-chess-ico--solid { fill: currentColor; stroke: none; }
+
+/* ---------- move list: number, White, Black. Takes the room it needs, scrolls when long. ---------- */
+
+.g-chess-moves {
+  list-style: none;
+  flex: 1 1 0;
+  min-height: 60px;
+  overflow-y: auto;
+  padding: 3px 6px;
+  border: 1px solid var(--k-line, #2f3d63);
+  border-radius: 4px;
+  background: var(--k-black, #0b0f18);
+  font-size: var(--k-t14, 0.875rem);
+}
+.g-chess-moves--empty::before { content: "No moves yet."; color: var(--k-ink-soft, #bcc6dc); line-height: 24px; }
+.g-chess-pair { display: grid; grid-template-columns: 2em 1fr 1fr; line-height: 24px; }
+.g-chess-num { color: var(--k-ink-soft, #bcc6dc); }
+.g-chess-mv { padding: 0 4px; border-radius: 3px; }
+.g-chess-mv--now { background: var(--k-white, #f6f4f0); color: var(--k-black, #0b0f18); font-weight: 600; }
+.g-chess--replay .g-chess-mv[data-ply] { cursor: pointer; }
+
+/* ---------- the "not ChessBot" note ---------- */
+
+.g-chess-note { display: flex; flex-direction: column; gap: 4px; color: var(--k-ink-soft, #bcc6dc); font-size: var(--k-t14, 0.875rem); line-height: 1.4; }
+.g-chess-note strong { color: var(--k-white, #f6f4f0); font-weight: 700; }
+.g-chess-link {
+  display: inline-block;
+  padding: 13px 0;
+  color: var(--k-white, #f6f4f0);
+  font-size: var(--k-t14, 0.875rem);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (pointer: fine) { .g-chess-link { padding: 4px 0; } }
+.g-chess-link:hover { text-decoration-thickness: 2px; }
+.g-chess-link:focus-visible { outline: 3px solid var(--k-white, #f6f4f0); outline-offset: 2px; }
+.g-chess-line { display: flex; flex-direction: column; align-items: flex-start; }
+.g-chess-off { color: var(--k-ink-soft, #bcc6dc); }
+
+/* ---------- container sizing ---------- */
+
+/* Beside the board once there is room. The panel takes what it needs and the board gets the rest, so the
+   squares grow with the container. The board is capped so the whole first screen stays under about 640 px. */
+@container g-chess (min-width: 620px) {
+  .g-chess-main { padding: 10px; flex-direction: row; align-items: stretch; justify-content: center; gap: 12px; }
+  .g-chess-left { flex: 1 1 0; width: auto; min-width: 300px; max-width: max(300px, min(510px, calc(100svh - 190px))); }
+  .g-chess-side { flex: 0 0 clamp(188px, 28cqw, 250px); width: auto; padding: 0; }
+  .g-chess-note { margin-top: auto; }
+}
+
+/* Phone width: the panel moves below the board. Padding goes to nothing so the squares reach 44 px at 358. */
+@container g-chess (max-width: 619px) {
+  .g-chess-boardwrap { border-width: 2px; }
+  .g-chess-setup { flex-direction: row; flex-wrap: wrap; align-items: flex-end; gap: 8px 14px; }
+  .g-chess-play { flex: 1 1 100%; }
+  .g-chess-moves { flex: none; max-height: 96px; min-height: 48px; }
+  .g-chess-side { padding: 0 6px 8px; }
+  /* In a replay the controls come right under the board, before the explanation. */
+  .g-chess--replay .g-chess-side > * { order: 5; }
+  .g-chess--replay .g-chess-status { order: 1; }
+  .g-chess--replay .g-chess-acts--replay { order: 2; }
+  /* On setup the choices come first on a phone, the board is only a preview. */
+  .g-chess--setup .g-chess-side { order: -1; }
+}
+/* Below 44 px a square is too small for a corner label as well as a piece. */
+@container g-chess (max-width: 357px) {
+  .g-chess-co { display: none; }
+}
+
+@media (max-width: 520px) {
+  .g-chess { scrollbar-width: none; }
+  .g-chess::-webkit-scrollbar { display: none; }
+}
+
+/* ---------- reduced motion: no slide, no press scale ---------- */
+
+.g-chess--still .g-chess-pbtn { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .g-chess-pbtn { transition: none; }
+}

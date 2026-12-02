@@ -1,0 +1,185 @@
+/* Ukulele Tiles. Everything is scoped to .g-uke / g-uke-. Buttons, headings and type come from the
+   shared kit (versions/kit/kit.css: .k-btn, .k-chip, .k-seg, .k-h, .k-label, .k-num); this file keeps
+   only layout and the backdrop. Sized by its own container, not the viewport, because the frame around
+   it changes width. */
+
+.g-uke {
+  --g-uke-screen: var(--k-navy, #0f1626);
+  --g-uke-ink: var(--k-ink, #f6f4f0);
+  --g-uke-soft: var(--k-ink-soft, #bcc6dc);
+  --g-uke-dim: var(--k-line, #2f3d63);
+  --g-uke-blue: var(--data-blue, #7fa8ec);
+  --g-uke-white: var(--k-white, #f6f4f0);
+  --g-uke-green: var(--data-green, #5fa35a);
+  --g-uke-red: var(--data-red, #d6413b);
+  --g-uke-pixel: var(--pixel, "Pixelify Sans", "Segoe UI", system-ui, sans-serif);
+  --g-uke-font: var(--font, "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif);
+  --g-uke-ease: cubic-bezier(0.23, 1, 0.32, 1);
+
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 560px;
+  container-type: inline-size;
+  container-name: g-uke;
+  overflow: hidden;
+  background: linear-gradient(180deg, #0f141c 0%, #131c2c 55%, #1a2540 100%);
+  color: var(--g-uke-ink);
+  font-family: var(--g-uke-font);
+  font-size: 1rem;
+  line-height: 1.5;
+  text-align: left;
+  -webkit-tap-highlight-color: transparent;
+}
+.g-uke *, .g-uke *::before, .g-uke *::after { box-sizing: border-box; }
+.g-uke p, .g-uke h4, .g-uke ul { margin: 0; padding: 0; }
+
+/* ---------- backdrop ---------- */
+
+.g-uke-sky { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.g-uke-stars { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+.g-uke-castle {
+  position: absolute;
+  left: 50%;
+  top: 7%;
+  width: min(92%, 640px);
+  transform: translateX(-50%);
+  opacity: 0.92;
+}
+.g-uke-drift { animation: g-uke-drift 46s ease-in-out infinite alternate; }
+.g-uke-castle-svg { width: 100%; height: auto; overflow: visible; }
+.g-uke-bob { animation: g-uke-bob 13s ease-in-out infinite alternate; }
+
+.g-uke-puff {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: g-uke-smoke 7.2s linear infinite;
+}
+.g-uke-win { animation: g-uke-flicker 6s ease-in-out infinite; }
+
+.g-uke-cloud { position: absolute; left: 0; width: 2400px; will-change: transform; }
+.g-uke-cloud svg { width: 100%; height: auto; }
+.g-uke-cloud--far { animation: g-uke-scroll 220s linear infinite; }
+.g-uke-cloud--mid { animation: g-uke-scroll 140s linear infinite; }
+.g-uke-cloud--near { animation: g-uke-scroll 90s linear infinite; }
+
+@keyframes g-uke-drift { from { transform: translateX(-16px); } to { transform: translateX(16px); } }
+@keyframes g-uke-bob { from { transform: translateY(-5px); } to { transform: translateY(6px); } }
+@keyframes g-uke-smoke {
+  0% { transform: translate(0, 0) scale(0.6); opacity: 0; }
+  15% { opacity: 0.6; }
+  100% { transform: translate(16px, -48px) scale(1.7); opacity: 0; }
+}
+@keyframes g-uke-flicker { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+@keyframes g-uke-scroll { from { transform: translateX(0); } to { transform: translateX(-800px); } }
+
+/* Still castle for anyone who asks for less motion: no drift, no bob, no smoke, no cloud travel. */
+@media (prefers-reduced-motion: reduce) {
+  .g-uke-drift, .g-uke-bob, .g-uke-puff, .g-uke-win, .g-uke-cloud { animation: none !important; }
+  .g-uke-puff { opacity: 0.35; }
+}
+.g-uke--still .g-uke-drift, .g-uke--still .g-uke-bob, .g-uke--still .g-uke-puff,
+.g-uke--still .g-uke-win, .g-uke--still .g-uke-cloud { animation: none !important; }
+.g-uke--still .g-uke-puff { opacity: 0.35; }
+
+/* ---------- field and HUD ---------- */
+
+.g-uke-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: pointer;
+}
+
+.g-uke-hud {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 8px 22px 12px;
+  background: linear-gradient(180deg, rgba(15, 22, 38, 0.92), rgba(15, 22, 38, 0));
+  pointer-events: none;
+  z-index: 2;
+}
+.g-uke-hud > * { pointer-events: auto; }
+/* A panel scrolls under the HUD, so the HUD gets a solid back while one is open. */
+.g-uke--panel .g-uke-hud { background: var(--g-uke-screen); padding-bottom: 8px; border-bottom: 1px solid var(--g-uke-dim); }
+.g-uke-stats { min-width: 0; padding-top: 4px; }
+.g-uke-songline { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 10px; }
+.g-uke-songtitle {
+  font: 600 1rem/1.3 var(--g-uke-font);
+  color: var(--g-uke-ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+.g-uke-statrow { display: flex; flex-wrap: wrap; gap: 0 14px; margin-top: 2px; }
+.g-uke-stat b { font-size: 1.125rem; color: var(--g-uke-ink); font-weight: 700; }
+
+/* Chips are icon only when the module is narrow; the text stays for screen readers. */
+.g-uke-btns { display: flex; gap: 6px; flex: none; }
+.g-uke-chip { min-width: 44px; background: rgba(15, 22, 38, 0.85); }
+.g-uke-chip svg { width: 20px; height: 20px; flex: none; }
+.g-uke-chip-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.g-uke-chip:disabled { opacity: 0.4; cursor: default; }
+@container g-uke (max-width: 560px) {
+  .g-uke-chip, .g-uke-seg button { min-height: 44px; }
+}
+@container g-uke (min-width: 560px) {
+  .g-uke-chip-text { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
+}
+
+/* ---------- panels ---------- */
+
+.g-uke-panel {
+  position: absolute;
+  inset: 0;
+  display: none;
+  overflow-y: auto;
+  padding: 104px 16px 16px;
+  z-index: 1;
+  scrollbar-width: thin;
+  scrollbar-color: var(--g-uke-dim) transparent;
+  background: rgba(15, 22, 38, 0.94);
+}
+.g-uke-panel.is-open { display: flex; animation: g-uke-in 200ms var(--g-uke-ease); }
+@keyframes g-uke-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .g-uke-panel.is-open { animation: none; } }
+.g-uke--still .g-uke-panel.is-open { animation: none; }
+
+.g-uke-card { margin: auto; width: 100%; max-width: 520px; display: grid; gap: 12px; padding: 4px 0; }
+.g-uke-source, .g-uke-about { border-left: 3px solid var(--g-uke-dim); padding-left: 12px; display: grid; gap: 4px; }
+.g-uke-about { border-left-color: var(--g-uke-white); gap: 8px; }
+
+.g-uke-big { font-size: 1rem; color: var(--g-uke-soft); }
+.g-uke-big b { display: block; font-size: 2.25rem; line-height: 1.1; color: var(--g-uke-white); font-weight: 700; }
+
+.g-uke-tally { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.g-uke-tally li { border: 1px solid var(--g-uke-dim); border-radius: 4px; padding: 8px 10px; display: grid; }
+.g-uke-tally b { font-size: 1.375rem; font-weight: 700; }
+.g-uke-tally-miss b { color: #ef7f77; }
+
+.g-uke-startrow { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.g-uke-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.g-uke-select {
+  min-height: 44px; width: 100%; padding: 0 10px;
+  border: 2px solid rgba(246, 244, 240, 0.7); border-radius: 4px;
+  background: var(--g-uke-screen); color: var(--g-uke-ink); font: 500 1rem/1 var(--g-uke-font);
+}
+.g-uke select:focus-visible { outline: 3px solid var(--g-uke-white); outline-offset: 2px; }
+
+.g-uke-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@container g-uke (max-width: 420px) {
+  .g-uke-big b { font-size: 2rem; }
+}

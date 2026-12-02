@@ -1,0 +1,150 @@
+/* "Which one is the AI picture?" Layout only: buttons, headings and type come from versions/kit/kit.css
+   (k-btn, k-h, k-label, k-num ...). Everything here is scoped to .g-fake / g-fake-*. Sizing follows the
+   module's own container, because the console frame changes width (about 358px on a phone). */
+
+.g-fake {
+  container-type: inline-size;
+  background: var(--k-navy, #0f1626);
+  color: var(--k-ink, #f6f4f0);
+  font: 400 1rem/1.5 var(--k-font, "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif);
+  padding: 16px;
+  text-align: left;
+}
+.g-fake *, .g-fake *::before, .g-fake *::after { box-sizing: border-box; }
+.g-fake p { margin: 0 0 10px; max-width: 62ch; text-wrap: pretty; }
+.g-fake .k-h { text-wrap: balance; margin: 0 0 8px; }
+
+/* Programmatic focus targets (the answer and the end heading) still get a visible ring. */
+.g-fake-result:focus, .g-fake .k-h:focus {
+  outline: 3px solid var(--k-white, #f6f4f0);
+  outline-offset: 3px;
+}
+.g-fake .k-h:focus { padding: 4px 8px; margin-left: -8px; margin-right: -8px; }
+
+.g-fake-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+  border-bottom: 2px solid var(--k-line, #2f3d63);
+}
+
+/* The pair: stacked on a narrow container, side by side once there is room. */
+.g-fake-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  margin: 12px 0;
+}
+@container (min-width: 560px) {
+  .g-fake-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+}
+.g-fake-card { display: grid; gap: 8px; justify-items: start; align-content: start; }
+
+/* The button wraps the picture: one large target (far over 44px) with a white focus ring. */
+.g-fake-choice {
+  appearance: none;
+  display: block;
+  margin: 0;
+  padding: 0;
+  min-height: 44px;
+  min-width: 44px;
+  /* Keep both pictures and the question in one screen: width follows the viewport height too. */
+  width: min(100%, max(190px, 34svh));
+  background: var(--k-black, #0b0f18);
+  color: inherit;
+  border: 3px solid var(--k-line, #2f3d63);
+  border-radius: 6px;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: border-color 140ms var(--k-ease, ease-out), transform 140ms var(--k-ease, ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+@container (min-width: 560px) {
+  .g-fake-choice { width: min(100%, max(220px, 46svh)); }
+}
+.g-fake-choice img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  background: var(--k-navy-2, #17213a);
+  border-radius: 3px;
+}
+.g-fake-choice:focus-visible, .g-fake-details summary:focus-visible {
+  outline: 3px solid var(--k-white, #f6f4f0);
+  outline-offset: 3px;
+}
+.g-fake-choice:active:not(:disabled) { transform: scale(0.985); }
+@media (hover: hover) and (pointer: fine) {
+  .g-fake-choice:hover:not(:disabled) { border-color: var(--k-white, #f6f4f0); }
+}
+.g-fake-choice:disabled { cursor: default; opacity: 1; }
+
+.g-fake-tag { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-height: 28px; }
+.g-fake-letter {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--k-ink-soft, #bcc6dc);
+  border-radius: 4px;
+  font: 500 1rem/1 var(--k-pixel, "Pixelify Sans", system-ui, sans-serif);
+}
+/* After the reveal. The words carry the meaning; the border only backs them up. */
+.g-fake-card[data-state="ai"] .g-fake-choice { border-color: var(--k-red-hi, #cc4a40); }
+.g-fake-card[data-state="photo"] .g-fake-choice { border-color: rgba(246, 244, 240, 0.7); }
+.g-fake-reveal { font-weight: 700; }
+.g-fake-picked { font-size: 0.875rem; background: var(--k-navy-2, #17213a); border: 1px solid var(--k-line, #2f3d63); padding: 1px 8px; border-radius: 3px; }
+
+.g-fake-result {
+  margin-top: 4px;
+  padding: 12px 14px;
+  background: var(--k-navy-2, #17213a);
+  border: 1px solid var(--k-line, #2f3d63);
+  border-radius: 6px;
+  animation: g-fake-in 200ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.g-fake-result .k-btn { margin-top: 6px; }
+
+/* End screen */
+.g-fake-scores {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+  padding: 0;
+  list-style: none;
+}
+.g-fake-scores li { padding: 10px 14px; background: var(--k-navy-2, #17213a); border: 1px solid var(--k-line, #2f3d63); border-radius: 6px; }
+.g-fake-scores .g-fake-you { border: 2px solid var(--k-white, #f6f4f0); }
+.g-fake-big { display: block; font-size: 2.25rem; line-height: 1.15; font-weight: 600; }
+
+.g-fake-details { margin: 8px 0 12px; }
+.g-fake-details summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 600; }
+.g-fake-details summary::before { content: "+"; display: inline-block; width: 1.25em; }
+.g-fake-details[open] summary::before { content: "-"; }
+.g-fake-details summary::-webkit-details-marker { display: none; }
+.g-fake-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+.g-fake-table th, .g-fake-table td { text-align: left; padding: 6px 8px 6px 0; border-bottom: 1px solid var(--k-line, #2f3d63); }
+.g-fake-table th { font-weight: 600; color: var(--k-ink-soft, #bcc6dc); }
+
+.g-fake-msg { padding: 14px; border: 2px solid var(--k-red-hi, #cc4a40); border-radius: 6px; }
+
+@keyframes g-fake-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .g-fake-result { animation: none; }
+  .g-fake-choice { transition: none; }
+  .g-fake-choice:active:not(:disabled) { transform: none; }
+}
+
+/* On a phone the frame is about 358px: keep the status on one line by dropping the label. */
+@container (max-width: 420px) {
+  .g-fake-top .k-label { display: none; }
+  .g-fake-top { justify-content: flex-end; }
+}

@@ -1,0 +1,96 @@
+/* ThirstTrap figure. Layout and the drawing only: type, buttons and colours come from versions/kit/kit.css
+   (k-h, k-body, k-small, k-micro, k-num). Palette is white, red and black on navy. Red means "needs water" and
+   nothing else. The plant keeps its green and its yellowing because there the colour is the information.
+   Sizes follow this module's own container, not the page, because the frame around it changes. */
+.g-thirst {
+  --gt-white: var(--k-white, #f6f4f0);
+  --gt-soft: var(--k-ink-soft, #bcc6dc);
+  --gt-red: var(--k-red, #b3352c);
+  --gt-red-text: #f0766b;
+  --gt-line: #4a5a86;
+  --gt-plate: #1a2440;
+  --gt-plate-top: #263356;
+  --gt-plate-side: #121a30;
+  container-type: inline-size;
+  position: relative;
+  color: var(--gt-white);
+}
+.g-thirst *, .g-thirst *::before, .g-thirst *::after { box-sizing: border-box; }
+.g-thirst p, .g-thirst h4, .g-thirst dl, .g-thirst dd, .g-thirst dt { margin: 0; }
+.g-thirst-title { margin-bottom: 8px; }
+
+.g-thirst-body { display: grid; gap: 10px; }
+@container (min-width: 560px) {
+  .g-thirst-body { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+  .g-thirst-answers { grid-template-columns: 1fr; }
+}
+.g-thirst-stage { min-width: 0; }
+.g-thirst-side { display: grid; gap: 10px; align-content: start; min-width: 0; }
+.g-thirst-hint { margin-top: 6px; }
+.g-thirst-cap { margin-top: 12px; max-width: 62ch; }
+
+/* ---------- the drawing ---------- */
+.g-thirst-fig {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  --body: var(--gt-plate);
+  --deck: var(--gt-plate-top);
+  --line: var(--gt-line);
+}
+.g-thirst-fig .face { fill: var(--body); stroke: var(--line); stroke-width: 1; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.g-thirst-fig .face.top { fill: var(--deck); }
+.g-thirst-fig .face.side { fill: var(--gt-plate-side); }
+.g-thirst-fig .face.slot { fill: #141c33; stroke: #33426b; stroke-dasharray: 2 2; }
+.g-thirst-fig .face.soil { stroke: #0b0807; }
+.g-thirst-fig .face.leaf { stroke: #0f2410; stroke-opacity: 0.75; }
+.g-thirst-fig .face.water { stroke: var(--gt-soft); stroke-opacity: 0.5; }
+.g-thirst-fig .face.cap { stroke: var(--gt-line); }
+.g-thirst-fig .detail { fill: none; stroke: var(--gt-line); stroke-width: 1; vector-effect: non-scaling-stroke; }
+/* the only text in the drawing: the scale's digits, in the body font so a 1 is not an l */
+.g-thirst-fig text { font-family: var(--k-font, "Bricolage Grotesque", system-ui, sans-serif); font-variant-numeric: tabular-nums lining-nums; }
+.g-thirst-fig .g-thirst-lcd { fill: #070b12; stroke: var(--gt-line); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.g-thirst-fig .g-thirst-digits { fill: var(--gt-white); font-weight: 700; }
+.g-thirst-fig .g-thirst-digits.is-dry { fill: var(--gt-red-text); }
+.g-thirst-fig .g-thirst-handle { fill: none; stroke: #c3cde4; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.g-thirst-fig .g-thirst-water { fill: none; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.g-thirst-fig .g-thirst-water.w1 { stroke: #8fb4ee; stroke-width: 3.2; stroke-opacity: 0.7; }
+.g-thirst-fig .g-thirst-water.w2 { stroke: #e3eeff; stroke-width: 1.4; stroke-dasharray: 4 6; }
+.g-thirst-fig .g-thirst-ripple { fill: none; stroke: #e3eeff; stroke-width: 1; vector-effect: non-scaling-stroke; }
+
+/* ---------- the three things you move ---------- */
+.g-thirst-fig .g-thirst-obj { cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; }
+.g-thirst-fig .g-thirst-obj.is-drag { cursor: grabbing; }
+.g-thirst-fig .g-thirst-obj.is-drag .face { stroke: var(--gt-white); }
+.g-thirst-fig .g-thirst-hit { fill: transparent; stroke: none; }
+/* drop targets: a white dashed ring while waiting, filled and solid while the dragged thing is over it */
+.g-thirst-fig .g-thirst-hl { fill: var(--gt-white); fill-opacity: 0.08; stroke: var(--gt-white); stroke-opacity: 0.6; stroke-width: 1.5; stroke-dasharray: 4 3; vector-effect: non-scaling-stroke; pointer-events: none; }
+.g-thirst-fig .g-thirst-hl.is-hot { fill-opacity: 0.28; stroke-opacity: 1; stroke-dasharray: none; }
+.g-thirst-fig .g-thirst-ray { stroke: var(--gt-white); stroke-width: 1.4; stroke-linecap: round; vector-effect: non-scaling-stroke; pointer-events: none; }
+/* focus: a 3 px white ring on the ground under the part, shown by :focus-visible in CSS */
+.g-thirst-fig .g-thirst-halo { fill: none; stroke: var(--gt-white); stroke-width: 3; vector-effect: non-scaling-stroke; opacity: 0; pointer-events: none; }
+.g-thirst-fig .g-thirst-obj:focus-visible { outline: 0; } /* the browser's box would be clipped by the drawing, so the ring below replaces it */
+.g-thirst-fig .g-thirst-obj:focus-visible .g-thirst-halo,
+.g-thirst-fig .g-thirst-obj.is-grab .g-thirst-halo { opacity: 1; }
+.g-thirst-fig .g-thirst-obj.is-grab .g-thirst-halo { stroke-dasharray: 4 3; }
+@media (hover: hover) and (pointer: fine) {
+  .g-thirst-fig .g-thirst-obj:hover .face { stroke: var(--gt-white); }
+}
+
+/* ---------- what the app says ---------- */
+.g-thirst-verdict { justify-self: start; padding: 4px 10px; border-radius: 4px; background: var(--gt-red); color: var(--gt-white); font-weight: 600; }
+.g-thirst-answers { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+@container (max-width: 300px) { .g-thirst-answers { grid-template-columns: 1fr; } }
+.g-thirst-ans { display: grid; align-content: start; gap: 2px; padding: 10px 12px; min-width: 0; border-radius: 6px; background: var(--k-navy-2, #17213a); border: 1px solid var(--k-line, #2f3d63); }
+.g-thirst-ans.is-app { border: 2px solid var(--gt-white); }
+.g-thirst-ans dd { display: grid; gap: 2px; min-width: 0; }
+.g-thirst-off { font-weight: 600; color: var(--gt-white); }
+.g-thirst-note { min-height: 2.9em; max-width: 52ch; }
+
+.g-thirst-say { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* nothing here animates, but make sure nothing ever does for people who asked for less */
+@media (prefers-reduced-motion: reduce) {
+  .g-thirst, .g-thirst * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}

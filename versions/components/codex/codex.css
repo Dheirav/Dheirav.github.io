@@ -1,0 +1,121 @@
+/* Codex screen. Everything is scoped to .g-codex / g-codex-. Look and type come from the shared kit
+   (versions/kit/kit.css: k-seg, k-btn, k-h, k-body, k-small, k-micro, k-label, k-num), which must be
+   loaded before this file; this file only adds layout and the list rows.
+
+   Palette is the kit's: white, red and black on navy. No gold, and no stripe down the side of the
+   selected row (a side-tab); the selected row is a full tint with a white outline, so it still reads
+   without colour. Layout follows the component's own width (container query on .g-codex-root). */
+
+.g-codex {
+  --g-codex-navy: var(--k-navy, #0f1626);
+  --g-codex-panel: var(--k-navy-2, #17213a);
+  --g-codex-line: var(--k-line, #2f3d63);
+  --g-codex-white: var(--k-white, #f6f4f0);
+  --g-codex-ease: var(--k-ease, cubic-bezier(0.23, 1, 0.32, 1));
+
+  display: block;
+  max-width: 900px;
+  margin: 0 auto;
+  background: var(--g-codex-navy);
+  color: var(--g-codex-white);
+  text-align: left;
+  -webkit-tap-highlight-color: transparent;
+}
+.g-codex *, .g-codex *::before, .g-codex *::after { box-sizing: border-box; }
+.g-codex p, .g-codex h3, .g-codex h4 { margin: 0; padding: 0; }
+.g-codex [hidden] { display: none !important; }
+
+/* On the real page the screen sits in a red console; keep that frame as wide as the screen. */
+.codex-device:has(.g-codex) { max-width: 900px; margin-inline: auto; }
+
+.g-codex-root { container-type: inline-size; width: 100%; }
+.g-codex-inner { padding: 16px 12px 18px; }
+.g-codex-fail { padding: 16px; font: 400 var(--k-t14, 0.875rem)/1.45 var(--k-font, system-ui); color: var(--k-ink-soft, #bcc6dc); }
+
+/* ---------- header ---------- */
+
+.g-codex-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-bottom: 14px; }
+.g-codex-chips { max-width: 100%; }
+.g-codex-chips button { flex: 1 1 auto; }
+.g-codex-chips button:hover { background: rgba(246, 244, 240, 0.1); }
+.g-codex-chips button[aria-pressed="true"]:hover { background: var(--g-codex-white); }
+@media (hover: none) { .g-codex-chips button:hover { background: transparent; } .g-codex-chips button[aria-pressed="true"]:hover { background: var(--g-codex-white); } }
+.g-codex-chips button { min-height: 44px; }
+
+/* ---------- list ---------- */
+
+.g-codex-body { display: grid; gap: 18px; }
+.g-codex-list { display: flex; flex-direction: column; gap: 14px; min-width: 0; padding: 3px; margin: -3px; }
+.g-codex-group-h { margin: 0 0 6px 2px; font-weight: 500; }
+.g-codex-items { display: flex; flex-direction: column; gap: 4px; }
+
+.g-codex-item {
+  display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 6px 12px;
+  border-radius: 4px; background: transparent; cursor: pointer; outline: none; min-width: 0;
+  transition: background-color 120ms ease-out;
+}
+.g-codex-icon { display: block; width: 26px; height: 26px; flex: none; }
+.g-codex-icon svg { display: block; width: 100%; height: 100%; }
+.g-codex-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.g-codex-kind { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; line-height: 1.25; overflow: hidden; }
+.g-codex-meta { display: flex; gap: 8px; align-items: baseline; line-height: 1.3; min-width: 0; }
+.g-codex-no { flex: none; }
+.g-codex-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (hover: hover) and (pointer: fine) {
+  .g-codex-item:hover { background: rgba(246, 244, 240, 0.08); }
+}
+.g-codex-item:active { background: rgba(246, 244, 240, 0.12); }
+/* Selected: a full tint and a white outline. The kind turns bold so it also differs without colour. */
+.g-codex-item[aria-selected="true"] { background: rgba(246, 244, 240, 0.14); box-shadow: inset 0 0 0 2px var(--g-codex-white); }
+.g-codex-item[aria-selected="true"] .g-codex-kind { font-weight: 700; }
+.g-codex-item:focus-visible, .g-codex-link:focus-visible { outline: 3px solid var(--g-codex-white); outline-offset: 2px; }
+.g-codex-item:focus-visible[aria-selected="true"] { outline-offset: 3px; }
+
+/* ---------- detail ---------- */
+
+.g-codex-detail {
+  display: flex; flex-direction: column; min-width: 0;
+  background: var(--g-codex-panel); border: 1px solid var(--g-codex-line); border-radius: 6px; padding: 16px;
+}
+.g-codex-d-body { flex: 1; display: flex; flex-direction: column; gap: 16px; }
+.g-codex-art {
+  flex: none; width: 130px; height: 130px; line-height: 0;
+  background: var(--k-black, #0b0f18); border: 1px solid var(--g-codex-line); border-radius: 4px;
+}
+.g-codex-art svg { display: block; width: 100%; height: 100%; }
+.g-codex-d-copy { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.g-codex-d-group { margin-top: -8px; }
+.g-codex-d-kind { text-wrap: balance; }
+.g-codex-link { align-self: flex-start; display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; min-height: 44px; align-content: center; color: var(--g-codex-white); }
+.g-codex-link-name { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 2px; }
+.g-codex-link-cta { font-size: var(--k-t14, 0.875rem); color: var(--k-ink-soft, #bcc6dc); text-decoration: underline; text-underline-offset: 3px; }
+.g-codex-d-text { max-width: 38em; text-wrap: pretty; }
+
+.g-codex-nav {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--g-codex-line);
+}
+.g-codex-nav .k-btn { min-width: 100px; }
+.g-codex-count { white-space: nowrap; text-align: center; }
+
+/* Short fade and rise when the selection changes: under 200 ms, ease-out. */
+@keyframes g-codex-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.g-codex-swap { animation: g-codex-in 160ms var(--g-codex-ease) both; }
+@media (prefers-reduced-motion: reduce) {
+  .g-codex-swap { animation: none; }
+  .g-codex *, .g-codex *::before, .g-codex *::after { transition: none !important; }
+}
+
+/* ---------- wide enough for two columns ---------- */
+
+@container (min-width: 560px) {
+  .g-codex-inner { padding: 20px 20px 22px; }
+  .g-codex-body { grid-template-columns: minmax(18rem, 20rem) minmax(0, 1fr); gap: 20px; align-items: stretch; }
+  .g-codex-detail { padding: 20px; }
+}
+/* Roomy: the drawing sits beside the text instead of above it. */
+@container (min-width: 800px) {
+  .g-codex-d-body { flex-direction: row; align-items: flex-start; gap: 22px; }
+  .g-codex-art { width: 156px; height: 156px; }
+  .g-codex-d-copy { flex: 1; }
+}

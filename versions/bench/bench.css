@@ -1,0 +1,104 @@
+/* Version 1, the bench. The figures live inside the existing console frame (.device > .bezel > .screen),
+   so the Codex look is unchanged and only what is inside the screen differs. */
+.figure-screen .iso {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 4px;
+  border-radius: 4px;
+  --body: #1d2842;
+  --deck: #2a3858;
+  --line: #7a90d0;
+  --live: #e5c04a;
+  --ink: #dceaff;
+}
+.figure-screen .iso:focus-visible {
+  outline: 3px solid var(--data-yellow);
+  outline-offset: 3px;
+}
+.iso .face {
+  fill: var(--body);
+  stroke: var(--line);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  stroke-linejoin: round;
+}
+.iso .face.top {
+  fill: var(--deck);
+}
+.iso .face.side {
+  fill: #141c30;
+}
+.iso .rod {
+  stroke: var(--line);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.iso text {
+  fill: var(--ink);
+  font-family: var(--pixel);
+  letter-spacing: 0.04em;
+}
+.iso text.tiny {
+  fill: var(--screen-soft);
+}
+.iso text.val {
+  fill: #0f141c;
+  font-weight: 700;
+}
+.iso text.key {
+  fill: #2a1f00;
+  font-weight: 700;
+}
+.iso .press {
+  cursor: pointer;
+  transition: transform 120ms var(--ease-out);
+}
+.iso .press.down {
+  transform: translateY(2px);
+}
+.iso .tile.light {
+  fill: #33456d;
+}
+.iso .tile.dark {
+  fill: #1a243b;
+}
+.iso .tile {
+  stroke: #0f141c;
+  stroke-opacity: 0.6;
+}
+.iso .sq.lit .hl {
+  fill: rgba(229, 192, 74, 0.38);
+  stroke: var(--live);
+  cursor: pointer;
+}
+.iso .piece {
+  cursor: pointer;
+}
+@media (hover: hover) and (pointer: fine) {
+  .iso .press:hover .face {
+    stroke: var(--live);
+  }
+  .iso .piece:hover .face {
+    stroke: #fff;
+  }
+}
+.fig-bot {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 16px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+  font-family: var(--pixel);
+  font-size: 0.8125rem;
+  color: var(--screen-soft);
+}
+.fig-read {
+  color: var(--screen-ink);
+}
+@media (prefers-reduced-motion: reduce) {
+  .iso .press {
+    transition: none;
+  }
+}

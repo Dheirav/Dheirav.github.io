@@ -1,0 +1,23 @@
+/* the comparison pill that links the two versions */
+.vbar {
+  position: fixed;
+  left: 12px;
+  bottom: 12px;
+  z-index: 20;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 999px;
+  padding: 6px 8px 6px 14px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+.vbar a {
+  color: var(--ink);
+  background: var(--paper);
+  border-radius: 999px;
+  padding: 6px 12px;
+  text-decoration: none;
+}

@@ -1,0 +1,421 @@
+/* Layout and surfaces for the fairness decision game. Buttons, headings and type sizes come from
+   the shared kit (versions/kit/kit.css), which must be loaded first. Everything is scoped under
+   .g-fair (the screen the page hands to mount). Layout follows this container's own width, not the
+   viewport, because the frame around it changes size. */
+
+.g-fair {
+  --g-line: var(--k-line, #2f3d63);
+  --g-dim: var(--k-navy-2, #17213a);
+  --g-soft: var(--k-ink-soft, #bcc6dc);
+  --g-white: var(--k-white, #f6f4f0);
+  --g-red: #d6413b;      /* data colour: loss */
+  --g-green: #5fa35a;    /* data colour: yes, rule met */
+
+  container-type: inline-size;
+  background: var(--k-navy, #0f1626);
+  color: var(--k-ink, #f6f4f0);
+  font: 400 var(--k-t16, 1rem)/1.5 var(--k-font, "Bricolage Grotesque", system-ui, sans-serif);
+  padding: clamp(14px, 3.5cqw, 24px);
+  border-radius: 2px;
+  text-align: left;
+}
+.g-fair *,
+.g-fair *::before,
+.g-fair *::after {
+  box-sizing: border-box;
+}
+.g-fair-root {
+  max-width: 62rem;
+  margin: 0 auto;
+}
+.g-fair-screen {
+  display: grid;
+  gap: 10px;
+  animation: g-fair-in 180ms var(--k-ease, ease-out);
+}
+@keyframes g-fair-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+.g-fair p {
+  margin: 0;
+  max-width: 62ch;
+  text-wrap: pretty;
+}
+.g-fair b {
+  font-weight: 650;
+}
+.g-fair a {
+  color: var(--g-white);
+  text-underline-offset: 2px;
+}
+/* Headings take focus when a screen changes, so they need a visible ring for keyboard users. */
+.g-fair .g-fair-h {
+  text-wrap: balance;
+}
+.g-fair .g-fair-h:focus-visible,
+.g-fair a:focus-visible,
+.g-fair-tile:focus-visible,
+.g-fair-tablewrap:focus-visible {
+  outline: 3px solid var(--g-white);
+  outline-offset: 3px;
+}
+.g-fair .g-fair-h5 {
+  margin: 0;
+}
+.g-fair .g-fair-stage {
+  margin-bottom: -2px;
+}
+.g-fair .g-fair-foot {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid var(--g-dim);
+  max-width: 78ch;
+}
+/* inline link with a 44px tap area that does not change the line height */
+.g-fair .g-fair-foot a {
+  display: inline-block;
+  padding: 15px 0;
+  margin: -15px 0;
+}
+.g-fair-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* rows of buttons */
+.g-fair-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.g-fair-decide .k-btn {
+  flex: 1 1 8rem;
+  min-height: 52px;
+  font-size: var(--k-t18, 1.125rem);
+}
+.g-fair-nav {
+  margin-top: 4px;
+}
+
+/* top line: heading and the always visible skip */
+.g-fair-topline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+}
+.g-fair-progress {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 4px;
+}
+.g-fair-seg {
+  height: 6px;
+  background: var(--g-dim);
+}
+.g-fair-seg.is-done {
+  background: rgba(246, 244, 240, 0.45);
+}
+.g-fair-seg.is-now {
+  background: var(--g-white);
+}
+
+/* card and manual sit side by side whenever this container is wide enough, stacked
+   (card, manual, buttons) below that */
+.g-fair-pair {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+@container (min-width: 520px) {
+  .g-fair-pair {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: "card manual" "decide manual";
+    gap: 8px 14px;
+    align-items: start;
+  }
+  .g-fair-area-card { grid-area: card; }
+  .g-fair-manual { grid-area: manual; }
+  .g-fair-area-decide { grid-area: decide; }
+}
+.g-fair-decidebox {
+  display: grid;
+  gap: 8px;
+}
+
+/* applicant card: two short columns, label and value */
+.g-fair-card {
+  margin: 0;
+  border: 2px solid rgba(246, 244, 240, 0.7);
+  border-radius: 4px;
+  background: var(--g-dim);
+}
+.g-fair-field {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  padding: 5px 10px;
+  border-bottom: 1px solid var(--g-line);
+}
+.g-fair-field:last-child {
+  border-bottom: 0;
+}
+.g-fair-field dt {
+  margin: 0;
+  color: var(--g-soft);
+  font-size: var(--k-t14, 0.875rem);
+}
+.g-fair-field dd {
+  margin: 0;
+  text-align: right;
+  font-weight: 600;
+  font-size: var(--k-t14, 0.875rem);
+  line-height: 1.3;
+}
+
+/* manual */
+.g-fair-manual {
+  border: 1px solid var(--g-line);
+  border-radius: 4px;
+  padding: 8px 10px 2px;
+  display: grid;
+  gap: 2px;
+  background: rgba(11, 15, 24, 0.6);
+}
+.g-fair-rules {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.g-fair-rules li {
+  display: grid;
+  gap: 1px;
+  padding: 5px 0 5px 8px;
+  border-top: 1px solid var(--g-line);
+  border-left: 3px solid transparent;
+  font-size: var(--k-t12, 0.75rem);
+  line-height: 1.35;
+  color: var(--g-soft);
+}
+.g-fair-rules li.is-match {
+  border-left-color: var(--g-white);
+}
+.g-fair-rules strong {
+  color: var(--g-white);
+  font-size: var(--k-t14, 0.875rem);
+  line-height: 1.3;
+}
+.g-fair-match.is-yes {
+  color: var(--g-white);
+  font-weight: 600;
+}
+
+/* the rule step */
+.g-fair-meter {
+  border: 2px solid var(--g-line);
+  border-radius: 4px;
+  padding: 8px 12px;
+  display: grid;
+  gap: 2px;
+}
+.g-fair-meter.is-ok {
+  border-color: var(--g-green);
+}
+.g-fair-meter.is-bad {
+  border-color: var(--g-red);
+}
+.g-fair-meter-nums {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 20px;
+}
+.g-fair-meter-nums b {
+  font-size: var(--k-t22, 1.375rem);
+}
+.g-fair-cols {
+  display: grid;
+  gap: 10px;
+}
+@container (min-width: 520px) {
+  .g-fair-cols {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+.g-fair-col {
+  display: grid;
+  gap: 6px;
+}
+.g-fair-tiles {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.g-fair-tile {
+  width: 100%;
+  min-height: 60px;
+  display: grid;
+  gap: 1px;
+  text-align: left;
+  font: inherit;
+  color: var(--g-white);
+  background: transparent;
+  border: 2px solid var(--g-line);
+  border-radius: 4px;
+  padding: 6px 10px;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 140ms var(--k-ease, ease-out), background-color 140ms var(--k-ease, ease-out), border-color 140ms var(--k-ease, ease-out);
+}
+.g-fair-tile:active {
+  transform: scale(0.98);
+}
+/* approved reads without colour: white fill and a word, not only a tint */
+.g-fair-tile.is-on {
+  background: var(--g-white);
+  color: var(--k-black, #0b0f18);
+  border-color: var(--g-white);
+}
+.g-fair-tile.is-changed {
+  border-style: dashed;
+  border-color: var(--g-white);
+}
+.g-fair-tile-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: var(--k-t14, 0.875rem);
+  font-weight: 700;
+}
+.g-fair-tile-mid {
+  font-weight: 600;
+  font-size: var(--k-t14, 0.875rem);
+}
+.g-fair-tile-low {
+  font-size: var(--k-t12, 0.75rem);
+  opacity: 0.85;
+}
+@media (hover: hover) and (pointer: fine) {
+  .g-fair-tile:not(.is-on):hover {
+    border-color: var(--g-white);
+  }
+}
+
+/* results */
+.g-fair-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.g-fair-list li {
+  padding: 6px 10px;
+  border-left: 3px solid var(--g-white);
+  background: var(--g-dim);
+  font-size: var(--k-t14, 0.875rem);
+}
+.g-fair-tablewrap {
+  overflow-x: auto;
+  border: 1px solid var(--g-line);
+  border-radius: 4px;
+}
+.g-fair-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--k-t14, 0.875rem);
+}
+.g-fair-table th,
+.g-fair-table td {
+  padding: 6px 6px;
+  border-top: 1px solid var(--g-line);
+  text-align: center;
+  font-weight: 500;
+}
+.g-fair-table thead th {
+  border-top: 0;
+  font-size: var(--k-t12, 0.75rem);
+  color: var(--g-soft);
+  font-weight: 600;
+  vertical-align: bottom;
+  line-height: 1.2;
+}
+.g-fair-table tbody th {
+  text-align: left;
+  color: var(--g-white);
+}
+.g-fair-table td.is-yes {
+  color: var(--g-green);
+  font-weight: 700;
+}
+.g-fair-table td.is-no {
+  color: var(--g-soft);
+}
+.g-fair-bars {
+  display: grid;
+  gap: 8px;
+}
+.g-fair-bar {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 12px;
+  align-items: baseline;
+}
+.g-fair-bar-n {
+  font-size: var(--k-t18, 1.125rem);
+  white-space: nowrap;
+}
+.g-fair-bar-track {
+  grid-column: 1 / -1;
+  height: 12px;
+  background: var(--g-dim);
+  display: block;
+}
+.g-fair-bar-fill {
+  display: block;
+  height: 100%;
+  transform-origin: left center;
+  animation: g-fair-grow 400ms var(--k-ease, ease-out) both;
+}
+.g-fair-bar-fill.is-lost {
+  background: var(--g-red);
+}
+.g-fair-bar-fill.is-gain {
+  background: var(--g-white);
+}
+@keyframes g-fair-grow {
+  from { transform: scaleX(0.02); }
+  to { transform: none; }
+}
+.g-fair-facts {
+  margin: 0;
+  padding: 0 0 0 1.1em;
+  display: grid;
+  gap: 4px;
+  max-width: 62ch;
+  font-size: var(--k-t16, 1rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .g-fair-screen,
+  .g-fair-bar-fill {
+    animation: none;
+  }
+  .g-fair-tile {
+    transition: none;
+  }
+  .g-fair-tile:active {
+    transform: none;
+  }
+}

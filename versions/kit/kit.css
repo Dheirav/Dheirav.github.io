@@ -1,0 +1,99 @@
+/* The shared kit for everything inside a game frame (the dark navy screens).
+   Why it exists: six games were built separately and ended up with 11 button styles, two "primary"
+   colours and 22 font sizes. The rules here are the whole system. Palette: white, red, black on navy.
+   Gold and blue are not used for actions. Data colours (the red and green of a bar that means
+   something) stay as they are, because there the colour is the information. */
+:root {
+  --k-white: #f6f4f0;
+  --k-red: #b3352c;
+  --k-red-hi: #cc4a40;
+  --k-red-lo: #8e1e18;
+  --k-black: #0b0f18;
+  --k-navy: #0f1626;
+  --k-navy-2: #17213a;
+  --k-line: #2f3d63;
+  --k-ink: #f6f4f0;
+  --k-ink-soft: #bcc6dc;   /* 8.8:1 on --k-navy */
+  --k-font: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --k-pixel: "Pixelify Sans", "Segoe UI", system-ui, sans-serif;
+  --k-ease: cubic-bezier(0.23, 1, 0.32, 1);
+  /* the only type sizes: 12 is the floor */
+  --k-t12: 0.75rem;
+  --k-t14: 0.875rem;
+  --k-t16: 1rem;
+  --k-t18: 1.125rem;
+  --k-t22: 1.375rem;
+  --k-t28: 1.75rem;
+  --k-t36: 2.25rem;
+}
+
+/* ---------- type ---------- */
+.k-body { font: 400 var(--k-t16)/1.5 var(--k-font); color: var(--k-ink); }
+.k-small { font: 400 var(--k-t14)/1.45 var(--k-font); color: var(--k-ink-soft); }
+.k-micro { font: 400 var(--k-t12)/1.4 var(--k-font); color: var(--k-ink-soft); }
+.k-lead { font: 500 var(--k-t18)/1.4 var(--k-font); color: var(--k-ink); }
+.k-h { font: 600 var(--k-t22)/1.2 var(--k-font); color: var(--k-ink); margin: 0; letter-spacing: -0.01em; }
+.k-h--big { font-size: var(--k-t28); }
+/* pixel type is for short labels only, 16px and up, and never for numbers */
+.k-label { font: 500 var(--k-t16)/1.2 var(--k-pixel); color: var(--k-ink-soft); letter-spacing: 0.03em; }
+.k-num { font-family: var(--k-font); font-variant-numeric: tabular-nums lining-nums; }
+
+/* ---------- buttons: one primary, one secondary, one chip ---------- */
+.k-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 0 20px;
+  font: 600 var(--k-t16)/1 var(--k-font);
+  color: var(--k-white); background: transparent;
+  border: 2px solid rgba(246, 244, 240, 0.7); border-radius: 4px;
+  cursor: pointer; touch-action: manipulation;
+  transition: transform 140ms var(--k-ease), background-color 160ms var(--k-ease), border-color 160ms var(--k-ease);
+}
+.k-btn:active { transform: scale(0.97); }
+.k-btn:focus-visible, .k-chip:focus-visible, .k-seg button:focus-visible {
+  outline: 3px solid var(--k-white); outline-offset: 2px;
+}
+.k-btn[disabled], .k-btn[aria-disabled="true"] { opacity: 0.4; cursor: default; }
+.k-btn[disabled]:active { transform: none; }
+/* the one main action on a screen */
+.k-btn--primary { background: var(--k-red); border-color: var(--k-red); color: var(--k-white); }
+@media (hover: hover) and (pointer: fine) {
+  .k-btn--primary:hover:not([disabled]) { background: var(--k-red-hi); border-color: var(--k-red-hi); }
+  .k-btn:not(.k-btn--primary):hover:not([disabled]) { background: rgba(246, 244, 240, 0.1); }
+}
+/* selected or pressed state: white on black, so it reads without colour */
+.k-btn[aria-pressed="true"], .k-btn.is-selected { background: var(--k-white); color: var(--k-black); border-color: var(--k-white); }
+.k-chip {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 36px; padding: 0 12px;
+  font: 500 var(--k-t14)/1 var(--k-font); color: var(--k-white);
+  background: transparent; border: 1.5px solid rgba(246, 244, 240, 0.55); border-radius: 4px;
+  cursor: pointer; touch-action: manipulation;
+  transition: transform 140ms var(--k-ease), background-color 160ms var(--k-ease);
+}
+.k-chip:active { transform: scale(0.97); }
+.k-chip[aria-pressed="true"], .k-chip.is-selected { background: var(--k-white); color: var(--k-black); border-color: var(--k-white); }
+@media (pointer: coarse) { .k-chip { min-height: 44px; } }
+
+/* a segmented choice (one of N) */
+.k-seg { display: inline-flex; border: 2px solid rgba(246, 244, 240, 0.7); border-radius: 4px; overflow: hidden; }
+.k-seg button {
+  min-height: 40px; padding: 0 14px; border: 0; background: transparent; color: var(--k-white);
+  font: 500 var(--k-t14)/1 var(--k-font); cursor: pointer; touch-action: manipulation;
+}
+.k-seg button + button { border-left: 2px solid rgba(246, 244, 240, 0.35); }
+.k-seg button[aria-pressed="true"], .k-seg button.is-selected { background: var(--k-white); color: var(--k-black); }
+@media (pointer: coarse) { .k-seg button { min-height: 44px; } }
+
+/* ---------- surfaces ---------- */
+.k-panel { background: var(--k-navy-2); border: 1px solid var(--k-line); border-radius: 6px; padding: 12px 14px; }
+/* a plain status phrase, neutral, never red unless something is wrong */
+.k-stamp {
+  display: inline-block; padding: 2px 8px; font: 600 var(--k-t12)/1.4 var(--k-font);
+  color: var(--k-white); border: 1.5px solid rgba(246, 244, 240, 0.6); border-radius: 3px;
+}
+
+/* ---------- motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .k-btn, .k-chip { transition: none; }
+  .k-btn:active, .k-chip:active { transform: none; }
+}

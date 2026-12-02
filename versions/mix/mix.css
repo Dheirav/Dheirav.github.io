@@ -1,0 +1,711 @@
+/* The mix: the pinned console of version 2 with cartridges that slide into it, running version 1's
+   isometric figures and the playable games on the screen. The console markup and look are the hero's. */
+.mix {
+  padding: clamp(64px, 10vw, 128px) var(--gutter) clamp(32px, 6vw, 72px);
+  max-width: 1440px;
+  margin: 0 auto;
+}
+.mix > h2 {
+  font-size: clamp(1.9rem, 3.6vw, 2.9rem);
+  max-width: 20ch;
+}
+.mix > .intro {
+  margin-top: 16px;
+  max-width: 56ch;
+  color: var(--ink-soft);
+}
+.mix-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(320px, 5fr);
+  gap: clamp(28px, 5vw, 80px);
+  align-items: start;
+  margin-top: clamp(32px, 5vw, 56px);
+}
+.mix-stage {
+  order: 1;
+}
+.mix-console {
+  order: 2;
+  position: sticky;
+  top: 24px;
+}
+
+/* the console sits above the rack, so a raised cartridge disappears behind its lower edge */
+.mix-console .gba {
+  position: relative;
+  z-index: 3;
+}
+.gba-slot {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 50%;
+  width: 88px;
+  height: 11px;
+  transform: translateX(-50%);
+  background: #1b2233;
+  border-radius: 0 0 6px 6px;
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.45), 0 0 0 2px var(--red-lo);
+  pointer-events: none;
+}
+/* the project console is the hero console again: d-pad, screen, A and B, same character and dialogue box */
+.mix-console .gba-body {
+  grid-template-columns: 40px minmax(0, 1fr) 66px;
+  gap: 10px;
+}
+.mix-console .gba-dpad {
+  width: 38px;
+}
+.mix-console .scene {
+  aspect-ratio: 4 / 3;
+}
+.mix-scene .sprite {
+  bottom: 36%;
+  height: 58%;
+}
+.mix-scene .dialog {
+  min-height: 34%;
+  font-family: var(--font);
+  font-weight: 500;
+  font-size: clamp(14px, 3.7cqw, 18px);
+  line-height: 1.3;
+  cursor: pointer;
+}
+.mix-scene .dialog p {
+  max-width: none;
+  min-height: 3.9em;
+}
+/* booting: the screen blanks for a moment while a cartridge goes in */
+.mix-scene .sprite,
+.mix-scene .dialog {
+  transition: opacity 180ms var(--ease-out);
+}
+.mix-scene.booting .sprite,
+.mix-scene.booting .dialog {
+  opacity: 0;
+  transition-duration: 60ms;
+}
+
+/* ---------- the cartridges ---------- */
+.mix-rack {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0 0 40px;   /* a clear lane for the cartridge that is in the slot */
+  padding: 0 6px;
+}
+.cart-cell {
+  position: relative;
+  justify-self: center;
+  width: 100%;
+  max-width: 72px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+/* the fixed box is what slides are measured from; it never moves */
+.cart-slotbox {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 56px;
+  min-width: 44px;
+  aspect-ratio: 56 / 76;
+}
+.cart-name {
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.15;
+  text-align: center;
+  color: var(--ink);
+}
+.cart {
+  --c: #2a2f3d;
+  --c-dark: #11141c;
+  --dx: 0px;
+  --dy: 0px;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transform: translate(0, 0);
+  transition: transform 140ms var(--ease-out);
+}
+.cart-body {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 6px 6px;
+  background: var(--c);
+  border-radius: 8px 8px 3px 3px;
+  box-shadow: inset 0 -5px 0 var(--c-dark), 0 0 0 2px #1b2233;
+}
+.cart-body::before {
+  content: "";
+  width: 46%;
+  height: 5px;
+  border-radius: 0 0 4px 4px;
+  background: #1b2233;
+  margin-top: -8px;
+  margin-bottom: 4px;
+}
+.cart-label {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  flex: 1;
+  background: #f8f4e8;
+  border-radius: 4px;
+  box-shadow: 0 0 0 2px #1b2233;
+}
+.cart-label svg {
+  width: 74%;
+  height: auto;
+  stroke: var(--c-dark);
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cart-cell:has(.cart[aria-selected="true"]) .cart-name { text-decoration: underline; text-underline-offset: 3px; }
+.cart[aria-selected="true"] {
+  z-index: 2;
+  transform: translate(var(--dx), var(--dy));
+  transition: transform 280ms var(--ease-drawer);
+}
+.cart:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+.cart[aria-selected="false"]:active {
+  transform: translateY(-2px) scale(0.97);
+}
+@media (hover: hover) and (pointer: fine) {
+  .cart[aria-selected="false"]:hover {
+    transform: translateY(-5px);
+  }
+}
+.mix-console .hint {
+  margin-top: 8px;
+  font-size: 0.875rem;
+}
+/* Next and Back sit under the screen as real, labelled buttons: on paper, so dark text */
+.mix-actions {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 10px;
+  max-width: 760px;
+  margin: 14px auto 0;
+}
+.mix-actions .k-btn {
+  min-height: 48px;
+  color: var(--ink);
+  border-color: var(--ink);
+}
+.mix-actions .k-btn--primary {
+  color: #fff;
+  background: var(--red);
+  border-color: var(--red);
+}
+@media (hover: hover) and (pointer: fine) {
+  .mix-actions .k-btn:not(.k-btn--primary):hover:not([disabled]) { background: rgba(14, 16, 24, 0.08); }
+}
+.mix-actions .k-btn:focus-visible { outline-color: var(--ink); }
+.mix-actions .k-btn--primary:focus-visible { outline-color: var(--ink); }
+.mix-plain {
+  margin: 14px 0 0;
+  max-width: var(--measure);
+  font-size: 1.1875rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.mix-finding,
+.mix-try {
+  margin: 10px 0 0;
+  max-width: var(--measure);
+}
+.mix-try {
+  color: var(--ink-soft);
+}
+.mix-honest {
+  margin: 18px 0 0;
+  max-width: var(--measure);
+}
+.mix-results {
+  margin-top: 16px;
+}
+.mix-credit {
+  margin: 10px 0 0;
+  max-width: var(--measure);
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+}
+.mix-warn {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  max-width: var(--measure);
+  border: 2px solid var(--red);
+  border-radius: 4px;
+  font-size: 0.9375rem;
+}
+.proof {
+  margin: 12px 0 0;
+  max-width: 52ch;
+  font-weight: 600;
+}
+.mix-axl {
+  margin: 16px 0 0;
+}
+.mix-axl img {
+  display: block;
+  width: min(100%, 220px);
+  height: auto;
+  image-rendering: pixelated;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  background: #fff;
+}
+.mix-axl figcaption {
+  margin-top: 8px;
+  max-width: 52ch;
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+
+/* ---------- the stage ---------- */
+.mix-stage {
+  min-width: 0;
+}
+.mix-panel {
+  scroll-margin-top: 16px;
+}
+.js .mix-panel[hidden] {
+  display: none;
+}
+.mix-panel.enter {
+  animation: mix-in 260ms var(--ease-out) both;
+}
+@keyframes mix-in {
+  from {
+    opacity: 0;
+    transform: translateX(var(--from, 16px));
+  }
+}
+.mix-head h3 {
+  font-size: clamp(1.6rem, 2.6vw, 2.15rem);
+}
+.mix-panel .device,
+.codex-device {
+  margin-top: 18px;
+  background: #17213a;
+  box-shadow: 0 0 0 2px #0b0f18, 0 28px 48px -26px rgba(5, 8, 20, 0.7);
+}
+.mix-panel .eng,
+.mix-panel .more {
+  max-width: var(--measure);
+}
+.mix-panel .more {
+  margin-top: 14px;
+  font-weight: 600;
+}
+.mix-panel .more a {
+  display: inline-block;
+  padding: 6px 0;
+}
+.mix-panel .more a + a {
+  margin-left: 20px;
+}
+.mix-panel .eng p {
+  margin-top: 8px;
+}
+.mix-panel .honest {
+  padding-left: 1.2em;
+  margin: 8px 0 0;
+}
+.mix-panel .honest li {
+  margin-top: 6px;
+}
+.mix-missing {
+  margin: 0;
+  padding: 24px 8px;
+  color: var(--screen-soft);
+}
+/* without JavaScript every project is simply shown, one after another */
+.mix:not(.js) .mix-rack,
+.mix:not(.js) .mix-console {
+  display: none;
+}
+.mix:not(.js) .mix-panel + .mix-panel {
+  margin-top: 64px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cart {
+    transition: none;
+  }
+  .mix-panel.enter {
+    animation: none;
+  }
+  .mix-scene .sprite,
+  .mix-scene .dialog {
+    transition: none;
+  }
+}
+
+/* A phone: the rack and the console pin to the top as one short bar. */
+@media (max-width: 900px) {
+  .mix-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .mix-stage {
+    order: 2;
+  }
+  .mix-console {
+    order: 1;
+    top: 0;
+    z-index: 10;
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 8px var(--gutter) 6px;
+    background: var(--paper);
+    box-shadow: 0 1px 0 var(--rule);
+  }
+  .mix-console .gba {
+    filter: none;
+  }
+  .mix-console .gba-body {
+    grid-template-columns: minmax(0, 1fr);
+    border-radius: 22px 22px 10px 10px;
+    padding: 10px;
+  }
+  .mix-console .gba-dpad,
+  .mix-console .hint {
+    display: none;
+  }
+  .mix-console .scene {
+    aspect-ratio: 1 / 0.86;
+  }
+  .mix-scene .sprite {
+    bottom: 36%;
+    height: 58%;
+  }
+  .mix-scene .dialog {
+    min-height: 34%;
+    font-size: 15px;
+  }
+  .mix-rack {
+    gap: 6px;
+    margin-bottom: 26px;
+  }
+  .cart-cell {
+    max-width: 52px;
+  }
+  .cart-slotbox { min-width: 40px; max-width: 46px; }
+  .cart-body {
+    padding: 6px 4px 4px;
+    gap: 3px;
+  }
+  .gba-slot {
+    width: 64px;
+    height: 9px;
+  }
+  .mix-panel {
+    scroll-margin-top: 250px;
+  }
+  /* the whole dialogue box is one big target and grows with its text */
+  .mix-scene .dialog {
+    padding-bottom: 24px;
+  }
+  .mix-scene .dialog::after {
+    content: "Next " attr(data-count);
+    position: absolute;
+    right: 8px;
+    bottom: 4px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--red);
+  }
+  /* after the first scroll the bar keeps only the cartridges */
+  .mix-console.is-compact .gba,
+  .mix-console.is-compact .hint {
+    display: none;
+  }
+  .mix-console.is-compact .mix-rack {
+    margin-bottom: 4px;
+  }
+  .mix-console.is-compact .cart[aria-selected="true"] {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 0 -2px var(--ink);
+  }
+  .mix-console.is-compact .cart-name { display: block; }
+  .mix-panel { scroll-margin-top: 150px; }
+}
+@media (min-width: 901px) {
+  .mix-console .dialog::after { content: none; }
+}
+
+/* A phone: let the game frame run edge to edge and trim its padding, so a game gets the full width
+   (a chess board needs about 358 px for 44 px squares). */
+@media (max-width: 520px) {
+  .mix-panel .device {
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 6px;
+    border-radius: 0;
+  }
+  .mix-panel .bezel {
+    padding: 2px;
+  }
+  .mix-panel .mix-screen,
+  .mix-panel .figure-screen {
+    padding: 8px;
+  }
+}
+.mix-loading {
+  margin: 0;
+  padding: 56px 8px;
+  color: var(--screen-soft);
+  font-family: var(--pixel);
+  text-align: center;
+}
+.codex-device {
+  margin-top: 28px;
+}
+.codex-device:has(.codex-host:empty) {
+  display: none;
+}
+.codex-fallback[hidden] {
+  display: none;
+}
+
+/* the hero's character speaks in the body font too: pixel type is for short labels only */
+.dialog { font-family: var(--font); font-weight: 500; }
+@media (max-width: 900px) {
+  .hero .gba-body { grid-template-columns: minmax(0, 1fr); }
+  .hero .gba-dpad { display: none; }
+  .hero .gba-btns { justify-self: end; }
+}
+@media (max-width: 900px) {
+  /* the cartridge in the slot needs a clear lane below the names */
+  .mix-rack { margin-bottom: 46px; }
+  .mix-console.is-compact .mix-rack { margin-bottom: 4px; }
+}
+
+/* ---------- touch targets: 44 px, the review found 24 and 39 px ---------- */
+.top .name,
+.top nav a {
+  display: inline-block;
+  padding-block: 11px;
+}
+.mix-panel .more a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+}
+.mix-results .seg button {
+  min-height: 44px;
+}
+
+/* The phone bar changes height as you scroll and mix.js corrects the scroll position itself, so the
+   browser's own scroll anchoring would correct it a second time. */
+html { overflow-anchor: none; }
+
+/* ---------- from the second review ---------- */
+/* a focus ring that shows on paper (the global one was a pale blue, 2:1) and on the dark frames */
+:focus-visible { outline-color: var(--ink); }
+.device :focus-visible,
+.codex-device :focus-visible,
+.gba :focus-visible { outline-color: #fff; }
+/* the comparison bar between the three versions is for the owner: it shows only with ?compare */
+.vbar { display: none; }
+.compare .vbar { display: flex; }
+/* without JavaScript every project is shown, the console and the dead hero button are not */
+.mix:not(.js) .mix-panel[hidden] { display: block; }
+html:not(.js) .stage-wrap,
+html:not(.js) .hero .gba { display: none; }
+html:not(.js) .stage-wrap { height: auto; }
+/* the eye blink keeps going under reduced motion otherwise (a later rule wins in the base sheet) */
+@media (prefers-reduced-motion: reduce) { .blink { animation: none !important; } }
+/* labels inside the drawn bench cannot be read on a phone: the caption says the same in words */
+@media (max-width: 520px) { .figure-screen svg text { display: none; } }
+.record .entry-copy > p:last-child > a:only-child { display: inline-flex; align-items: center; min-height: 44px; }
+.hero .actions { row-gap: 10px; }
+@media (max-width: 520px) {
+  .hero .actions { display: grid; grid-template-columns: 1fr 1fr; }
+  .hero .actions .btn:last-child { grid-column: 1 / -1; }
+}
+/* the headline is a claim, not a poster: keep it to two lines where there is room */
+.hero h1 { font-size: clamp(2.4rem, 4.6vw, 4.2rem); max-width: 12ch; }
+.mix { padding-top: clamp(40px, 6vw, 80px); }
+
+/* ---------- hero console panels: body font, 12 px floor, plain words (review 3) ---------- */
+.hero .panel { font-family: var(--font); font-size: max(12px, 2.6cqw); line-height: 1.3; top: 3%; height: 64%; gap: 6px; padding: 10px 14px; }
+.hero .dialog { font-size: clamp(15px, 3cqw, 17px); }
+.hero .seg { gap: 6px; flex-wrap: nowrap; }
+.hero .cmp-label small { display: none; }
+.hero .cmp-rows { gap: 6px; margin-top: 0; }
+.hero .p-title { font-family: var(--font); font-weight: 700; font-size: max(13px, 2.8cqw); letter-spacing: 0; text-transform: none; color: #fff; }
+.hero .seg button { font-family: var(--font); font-weight: 600; font-size: 12px; letter-spacing: 0; min-height: 32px; padding: 0 9px; white-space: nowrap; }
+.hero .cmp-label small,
+.hero .cmp-note[data-static],
+.hero .s-note,
+.hero .s-row span { font-size: 12px; }
+@media (pointer: coarse) { .hero .seg button { min-height: 44px; } }
+
+/* the console is narrow between 921 and 1320 px (two columns): use the tall phone layout for the screen */
+@media (min-width: 921px) and (max-width: 1320px) {
+  .hero .scene { aspect-ratio: 1 / 1.02; }
+  .hero .panel { width: 94%; right: 3%; }
+  .hero .scene[data-chapter="3"] .sprite,
+  .hero .scene[data-chapter="4"] .sprite { left: 50%; height: 0; opacity: 0; }
+  .hero .dialog { min-height: 34%; }
+}
+/* on a phone the panel has room: keep the score explanation visible */
+@media (max-width: 520px) {
+  .hero .panel .cmp-note[data-static] { display: block; }
+}
+
+/* phone: the character and its first line come right after the headline, so the first screen is not only text */
+@media (max-width: 920px) {
+  .hero-copy { display: contents; }
+  .hero-copy > h1 { order: 1; }
+  .hero-copy > .lede { order: 2; }
+  .hero-grid > .stage-wrap { order: 3; }
+  .hero-copy > .looking { order: 4; }
+  .hero-copy > .proof { order: 5; }
+  .hero-copy > .actions { order: 6; }
+  .hero-grid { row-gap: 0; }
+  .hero-grid > .stage-wrap { margin-top: 20px; }
+  .hero-copy > .looking { margin-top: 28px; }
+}
+
+/* the mascot sits in a navy screen like the games; the picker and Play use the kit's dark-screen controls */
+.mix-axl-dev { background: #0f141c; border-radius: 6px; padding: 12px; max-width: 420px; box-shadow: 0 0 0 2px #0b0f18; }
+.mix-axl img { width: 100%; max-width: none; border: 0; background: #0f141c; border-radius: 4px; }
+.mix-axl-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.mix-axl-btn { margin-top: 10px; width: 100%; }
+.mix-axl :focus-visible { outline-color: #fff; }
+.mix-axl figcaption { margin-top: 10px; }
+.mix-axl-cap { display: block; margin-bottom: 4px; color: var(--ink); font-weight: 600; }
+.mix-axl-btn, .mix-axl-btn[aria-pressed="true"] { background: transparent; color: #fff; border-color: rgba(246, 244, 240, 0.7); }
+
+/* ---------- A and B: round console buttons with the word underneath (the word is part of the target) ---------- */
+.pad {
+  display: inline-flex; flex-direction: column; align-items: center; gap: 5px;
+  min-width: 64px; min-height: 44px; padding: 4px 6px;
+  background: none; border: 0; border-radius: 8px; cursor: pointer; touch-action: manipulation;
+  font: 600 14px/1.1 var(--font); color: var(--ink); text-align: center;
+}
+.pad-key {
+  width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center;
+  font-family: var(--pixel); font-weight: 600; font-size: 22px; color: #fff;
+  background: #1b2233; box-shadow: 0 0 0 3px #0b0f18, inset 0 -4px 0 rgba(0, 0, 0, 0.35);
+  transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1), background-color 160ms;
+}
+.pad-a .pad-key { background: var(--red); }
+.pad:active .pad-key { transform: scale(0.93); }
+@media (hover: hover) and (pointer: fine) { .pad:hover:not([disabled]) .pad-key { filter: brightness(1.15); } }
+.pad[disabled] { opacity: 0.4; cursor: default; }
+.pad:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.mix-actions { display: flex; justify-content: center; align-items: flex-start; gap: 28px; max-width: 760px; margin: 12px auto 0; }
+.mix-actions .pad-b { margin-top: 16px; }
+.mix-actions .pad-a { min-width: 96px; }
+/* in the hero the pads sit on the red body: white words, a white A */
+:is(.hero, .mix-console) .gba-btns { display: flex; flex-direction: column; align-items: center; gap: 4px; position: static; width: auto; aspect-ratio: auto; }
+:is(.hero, .mix-console) .pad { color: #fff; }
+:is(.hero, .mix-console) .pad-a { align-self: flex-end; }
+:is(.hero, .mix-console) .pad-b { align-self: flex-start; }
+:is(.hero, .mix-console) .pad-a .pad-key { background: #f6f4f0; color: #1b2233; }
+:is(.hero, .mix-console) .pad:focus-visible { outline-color: #fff; }
+@media (max-width: 900px) {
+  :is(.hero, .mix-console) .gba-btns { flex-direction: row-reverse; justify-self: center; gap: 28px; align-items: flex-start; }
+  :is(.hero, .mix-console) .pad-b { margin-top: 14px; }
+}
+@media (max-width: 900px) { .mix-actions { margin-top: 8px; } }
+
+/* each cartridge has its own colour; the seated one is shown by sitting in the slot, a lift and the underlined name */
+#tab-chessbot   { --c: #4a6fd0; --c-dark: #1f3470; }
+#tab-nashforge  { --c: #c8372d; --c-dark: #5c1410; }
+#tab-fairness   { --c: #d9a82b; --c-dark: #6b4d08; }
+#tab-deepfake   { --c: #8a5cc2; --c-dark: #3f2468; }
+#tab-thirsttrap { --c: #4f9a58; --c-dark: #1f4a25; }
+#tab-ukulele    { --c: #e2803a; --c-dark: #6e3510; }
+
+/* ---------- dark mode: the paper and ink swap, the consoles and game frames are already dark ---------- */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #0e1117;
+  --paper-deep: #171c26;
+  --ink: #eceef3;
+  --ink-soft: #aab2c2;
+  --rule: #2b3240;
+}
+[data-theme="dark"] a { color: #ff958b; }
+@media (hover: hover) and (pointer: fine) {
+  [data-theme="dark"] a:hover { color: #ffb4ac; }
+  [data-theme="dark"] .top nav a:hover, [data-theme="dark"] .top .name:hover { color: #ff958b; }
+}
+[data-theme="dark"] .btn.solid { color: var(--on-red); }
+[data-theme="dark"] .btn:not(.solid) { border-color: var(--ink); color: var(--ink); }
+@media (hover: hover) and (pointer: fine) {
+  [data-theme="dark"] .btn:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  [data-theme="dark"] .btn.solid:hover { background: var(--red-hi); border-color: var(--red-hi); color: var(--on-red); }
+}
+[data-theme="dark"] .contact a:not(.btn) { color: var(--on-red); }
+[data-theme="dark"] .tags li.stamp.ok { color: #9be0a8; background: #16301c; }
+[data-theme="dark"] .tags li.stamp.redo { color: #ffb4ac; background: #3a1714; }
+[data-theme="dark"] .mix-panel .device,
+[data-theme="dark"] .codex-device { box-shadow: 0 0 0 2px #2b3a67, 0 28px 48px -26px rgba(0, 0, 0, 0.8); }
+[data-theme="dark"] .mix-console .gba { filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.5)); }
+[data-theme="dark"] .gba { filter: drop-shadow(0 22px 28px rgba(0, 0, 0, 0.55)); }
+[data-theme="dark"] :focus-visible { outline-color: #fff; }
+[data-theme="dark"] .mix-panel details > summary { color: var(--ink); }
+
+/* the toggle sits in the nav: a 44 px round target with a moon (go dark) or sun (go light) */
+.theme-toggle {
+  display: inline-grid; place-items: center; width: 44px; height: 44px; margin: -10px -8px -10px 0;
+  background: none; border: 0; border-radius: 50%; color: var(--ink); cursor: pointer; touch-action: manipulation;
+  transition: transform 140ms var(--ease-out), background-color 160ms var(--ease-out);
+}
+.theme-toggle svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.theme-toggle .sun { display: none; }
+[data-theme="dark"] .theme-toggle .sun { display: block; }
+[data-theme="dark"] .theme-toggle .moon { display: none; }
+.theme-toggle:active { transform: scale(0.94); }
+@media (hover: hover) and (pointer: fine) { .theme-toggle:hover { background: rgba(127, 127, 140, 0.18); } }
+.top nav { align-items: center; }
+/* the red footer keeps its own colours in both themes */
+[data-theme="dark"] .contact .btn.solid,
+[data-theme="dark"] .contact .btn.solid:hover { color: var(--red); background: var(--on-red); border-color: var(--on-red); }
+[data-theme="dark"] .contact .btn:not(.solid) { color: var(--on-red); border-color: var(--on-red); }
+@media (hover: hover) and (pointer: fine) {
+  [data-theme="dark"] .contact .btn:not(.solid):hover { background: var(--on-red); color: var(--red); border-color: var(--on-red); }
+}
+/* phone: name, three links and the theme toggle have to fit in one row */
+@media (max-width: 520px) {
+  .top { gap: 8px; }
+  .top .name { font-size: 1rem; }
+  .top nav { gap: 10px; font-size: 0.9375rem; }
+  .theme-toggle { margin-right: -10px; width: 40px; }
+}
+@media (max-width: 380px) {
+  .top { gap: 6px; }
+  .top .name { font-size: 0.9375rem; }
+  .top nav { gap: 6px; font-size: 0.875rem; }
+}
+@media (max-width: 340px) {
+  .top { flex-wrap: wrap; row-gap: 0; }
+  .top nav { width: 100%; justify-content: space-between; }
+  .theme-toggle { margin-right: 0; }
+}
