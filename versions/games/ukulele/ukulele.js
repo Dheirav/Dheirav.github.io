@@ -303,7 +303,7 @@
 
   var TABMAKER_NOTES = [
     'On four clips that show only tab, which I checked by hand, it found 312 of 316 notes and invented none.',
-    'That score only covers tab-only videos. On videos with sheet music above the tab it can print a wrong sheet and still report a good score.'
+    'That score only covers videos that show tab alone. With sheet music above the tab it can print a wrong sheet and still report a good score.'
   ];
 
   /* ---------- the game ---------- */

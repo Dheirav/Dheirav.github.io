@@ -24,7 +24,7 @@
   <link rel="stylesheet" href="versions/games/ukulele/ukulele.css">
   <link rel="stylesheet" href="versions/games/chess/chess.css">
   <link rel="stylesheet" href="versions/components/codex/codex.css">
-  <link rel="stylesheet" href="versions/mix/mix.css?v=1796229809">
+  <link rel="stylesheet" href="versions/mix/mix.css?v=1796231670">
   <script>try{var t=localStorage.getItem("theme");if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
@@ -47,9 +47,9 @@
     <div class="hero-grid" id="top">
       <div class="hero-copy">
         <h1>I build things.</h1>
-        <p class="lede">I am <strong>Dheirav Prakash</strong>, a final-year computer science student at CEG in Chennai. I am looking for a remote engineering internship from December 2026 to June 2027, and applying for a master's from September 2027.</p>
+        <p class="lede">I am <strong>Dheirav Prakash</strong>, a final-year computer science student at the College of Engineering, Guindy (CEG) in Chennai. I am applying for a master's degree from September 2027.</p>
         <p class="looking">I build what I need, and I check my own results, including the times they turned out wrong.</p>
-        <p class="proof">A pre-placement job offer from Wells Fargo. <a href="https://github.com/AgenticResourceRegistry/AgenticResourceRegistry/pulls?q=is%3Apr+author%3ADheirav+is%3Amerged">10 of my code changes accepted</a> into an open-source project that more than 4,000 people have starred.</p>
+        <p class="proof"><a href="https://github.com/AgenticResourceRegistry/AgenticResourceRegistry/pulls?q=is%3Apr+author%3ADheirav+is%3Amerged">Ten of my code changes accepted</a> into Agentic Resource Registry, an open-source project (software anyone can read and improve) that more than 4,000 people have starred on GitHub.</p>
         <div class="actions">
           <a class="btn solid" href="#work">See the work</a>
           <a class="btn" href="mailto:dheirav2005@gmail.com">Email me</a>
@@ -136,13 +136,13 @@
           </header>
           <p class="mix-plain">A chess program I wrote from scratch that plays online on Lichess. It looks several moves ahead and drops the clearly bad ideas early.</p>
           <p class="mix-finding">On Lichess it is rated 2279 in rapid chess after about 800 games, and you can check the account.</p>
-          <p class="mix-try">Play a game against a small JavaScript engine. The real bot lives on Lichess.</p>
+          <p class="mix-try">Play a game against a small JavaScript engine.</p>
           <div class="device"><div class="bezel"><div class="screen mix-screen" data-game="chess"><p class="mix-loading">Reading the cartridge...</p></div></div></div>
-          <p class="mix-honest"><strong>The honest part.</strong> <span>That is a rating against other Lichess players, so read it as strong, not as an official title.</span></p>
+          <p class="mix-honest"><strong>The limit.</strong> <span>That is a rating against other Lichess players, not an official one, and the standard rating list for chess programs (CCRL) has not listed it yet.</span></p>
           <details class="eng">
             <summary>More detail</summary>
-            <p>Lichess ratings run differently from official chess ratings. Inside the project, every strength number compares a new version with the version before it. That shows a change helped, but not where the engine stands overall. The Lichess rating is the outside check. The standard engine rating list, CCRL, has not been done yet.</p>
-            <p class="for-eng"><span class="run">For engineers.</span> A C++ engine with negamax alpha-beta search, iterative deepening, a transposition table, null-move pruning, late move reductions, razoring, reverse futility pruning and Lazy SMP over up to eight threads, with move generation checked by perft. Every search change had to pass a sequential probability ratio test against the previous version, and the ones that lost are logged, not deleted. Together the search shortcuts gained +140 Elo at equal time against plain alpha-beta in a 136-game test in August 2026, though they lose 30 Elo at a fixed depth of 4. It speaks UCI, so any chess program can drive it. 243 commits and 27 test files.</p>
+            <p>Inside the project, every strength number compares a new version with the version before it. That shows a change helped, but not where the engine stands overall. The Lichess rating is the outside check.</p>
+            <p class="for-eng"><span class="run">For engineers.</span> A C++ engine with negamax alpha-beta search, iterative deepening, a transposition table, null-move pruning, late move reductions, razoring, reverse futility pruning and Lazy SMP over up to eight threads, with move generation checked by perft. Every search change had to pass a sequential probability ratio test against the previous version, and the ones that lost are logged, not deleted. Together the search shortcuts gained +140 Elo at equal time against plain alpha-beta in a 136-game test in August 2026, though they lose 30 Elo at a fixed depth of 4. It speaks UCI, so any chess program can drive it.</p>
           </details>
           <p class="more"><a href="https://github.com/Dheirav/ChessBot">Code on GitHub</a> <a href="https://lichess.org/@/Crimsy_Bot">The Lichess account</a></p>
         </section>
@@ -153,7 +153,7 @@
             <ul class="tags"><li class="stamp">Public record</li><li class="stamp">Early results withdrawn</li><li>NashForge</li><li>C++ and Python</li><li>2025 to 26</li></ul>
           </header>
           <p class="mix-plain">A poker bot for one-on-one Texas Hold'em that learned by playing against itself millions of times, asking after every hand what it would have done differently.</p>
-          <p class="mix-finding">It won four weekly bot tournaments in a row on Chipzen, then reached two semi-finals and missed one playoff. Chipzen keeps a public record, so anyone with a free login can check. The panel compares three ways of teaching a bot poker.</p>
+          <p class="mix-finding">It won four Chipzen seasons in a row (each season is a weekly bot tournament), then reached two semi-finals and missed one playoff. Chipzen keeps a public record, so anyone with a free login can check.</p>
           <p class="mix-try">Sit down and play a few hands against the baseline. A few hands say almost nothing, because of luck.</p>
           <div class="device"><div class="bezel"><div class="screen mix-screen" data-game="poker"><p class="mix-loading">Reading the cartridge...</p></div></div></div>
           <details class="eng mix-results"><summary>The results: wins, losses and the three ways of teaching a bot</summary>
@@ -169,31 +169,31 @@
               <div class="cmp-rows" data-rows="evo,ppo5,ppo8,cfr"></div>
               <p class="cmp-note"></p>
             </div>
-            <p class="caption">Big blinds won per 100 hands, 40,000 hands for each pairing, one abstracted game. From the NashForge-core README and <code>results/comparison</code>, which also hold the intervals.</p>
+            <p class="caption">Big blinds (the game's basic bet) won per 100 hands, 40,000 hands for each pairing, in one simplified version of poker. The intervals are in the public repository.</p>
             <dl class="readout">
               <div><dt>Chipzen seasons won in a row</dt><dd>4</dd></div>
               <div><dt>Semi-finals, missed playoffs</dt><dd>2, 1</dd></div>
-              <div><dt>Rated matches</dt><dd>1,089</dd></div>
+              <div><dt>Matches played in the online tournament</dt><dd>1,089</dd></div>
               <div><dt>Matches won</dt><dd>62%</dd></div>
-              <div><dt>Against Slumbot, 10,000 hands</dt><dd>Lost</dd></div>
-              <div><dt>Tests in the public repository</dt><dd>522</dd></div>
+              
+              <div><dt>Automatic checks of the code</dt><dd>522</dd></div>
             </dl>
           </div></div>
         </div>
           </details>
-          <p class="mix-honest"><strong>The honest part.</strong> <span>It lost clearly to Slumbot, a strong outside bot, and my first results were wrong and are withdrawn.</span></p>
+          <p class="mix-honest"><strong>The limit.</strong> <span>It lost clearly to Slumbot, a strong outside bot, over 10,000 hands. The loss is statistically clear, not luck.</span></p>
           <details class="eng">
             <summary>More detail</summary>
-            <p>Across 1,089 rated matches it won 679, which is 62 percent. In the comparison, the self-play solver beat both evolution (breeding bots by trial and error) and reinforcement learning (PPO). PPO lost to it by about 75 big blinds per 100 hands at every amount of training, and evolution lost by about 210 even with seventy times the training hands of the smaller PPO run. Try the buttons in the panel.</p>
-            <p><span class="run">More that went wrong or is missing.</span></p>
+            <p>In the comparison, the self-play solver beat both evolution (breeding bots by trial and error) and reinforcement learning (a method called PPO). PPO lost to it by 75 to 85 big blinds per 100 hands at every amount of training, and evolution lost by about 210 even with seventy times the training hands of the smaller PPO run.</p>
+            <p><span class="run">More that went wrong, or is missing</span></p>
             <ul class="honest">
-            <li>The bot lost to Slumbot, a strong outside poker bot, over 10,000 hands. The loss is statistically clear, not luck.</li>
-            <li>A title is not a measure of strength. In the season 9 playoffs the bot won about 232 chips a hand, but once the luck in all-in coin flips is taken out, about 46, which is within the noise.</li>
-            <li>Some losses in the round-robin records were walkovers caused by my own operations, and the season 12 semi-final was ended by a platform outage.</li>
+            
+            <li>A title is not a measure of strength, because luck decides a lot. In the season 9 playoffs the bot won about 232 chips a hand. Once the luck of all-in coin flips is taken out, it won about 46, which is too small to tell apart from chance.</li>
+            <li>Some losses in the tournament records were forfeits caused by how I ran the bot, and the season 12 semi-final was cut short by a fault on the tournament website.</li>
             <li>My first poker results were wrong. An audit on 12 August 2026 found that the scoring measured the wrong player and that the deck dealt the same two hands every time. A random, untrained network scored a fake +451 big blinds per 100 hands. I withdrew everything from before that date.</li>
           </ul>
-            <p>The competition bot itself is private on purpose: a bot in a live competition can be exploited if its rules are public, and the notes about other bots are other people's work. The public repository holds the solver, the measurements and the tests.</p>
-            <p class="for-eng"><span class="run">For engineers.</span> A C++ external-sampling MCCFR solver with four update rules, full-width CFR+, a river re-solver, card and betting abstractions, exact exploitability on Kuhn and Leduc and Local Best Response on the large game, a duplicate-deal panel and a Slumbot bridge. 522 tests collected, 514 passed and 8 skipped on 5 Nov 2026. The public repository is a curated subset of a private one with 898 commits. The arena figures pool every version of the bot that has played under this name.</p>
+            <p>The competition bot is private because publishing its rules would let others exploit it, and my notes about other bots are other people's work. The public repository holds the solver, the measurements and the tests.</p>
+            <p class="for-eng"><span class="run">For engineers.</span> A C++ external-sampling MCCFR solver with four update rules, full-width CFR+, a river re-solver, card and betting abstractions, exact exploitability on Kuhn and Leduc and Local Best Response on the large game, a duplicate-deal panel and a Slumbot bridge. On 5 Nov 2026, 514 of those checks passed and 8 were skipped. The public repository is a curated subset of a private one. The arena figures pool every version of the bot that has played under this name.</p>
           </details>
           <p class="more"><a href="https://github.com/Dheirav/NashForge-core">Code on GitHub</a> <a href="https://chipzen.ai">Chipzen</a></p>
         </section>
@@ -204,15 +204,15 @@
             <ul class="tags"><li class="stamp">Research, in preparation</li><li>Who pays for fairness</li><li>Python</li><li>2026</li></ul>
           </header>
           <p class="mix-plain">A study of what happens when you adjust a decision-making program so it treats men and women more equally.</p>
-          <p class="mix-finding">The standard fix worked: the gap in approval rates fell by about 90 percent. But it got there by approving fewer people, about 909 men losing approval so that about 316 women could gain it.</p>
+          <p class="mix-finding">The standard fix worked: the gap in approval rates fell by about 90 percent. But it got there by approving fewer people, about 909 men losing approval so that about 316 women could gain it, averaged over five runs.</p>
           <p class="mix-try">Try being the decision-maker, then see who paid.</p>
           <div class="device"><div class="bezel"><div class="screen mix-screen" data-game="fairness"><p class="mix-loading">Reading the cartridge...</p></div></div></div>
-          <p class="mix-honest"><strong>The honest part.</strong> <span>It began as a course project and is being written up as a paper, which is in preparation and not yet peer reviewed.</span></p>
+          <p class="mix-honest"><strong>The limit.</strong> <span>It uses one dataset, US census income data, and only methods that change how the program is trained, so it may not hold elsewhere. It began as a course project, and the paper is in preparation and not yet peer reviewed.</span></p>
           <details class="eng">
             <summary>More detail</summary>
             <p><span class="run">Think of it like</span> making two classes' average marks equal by lowering the stronger class's marks, not by raising the other's. The averages match, but nobody is better off.</p>
-            <p>I used US census data, where a program predicts whether a person earns over 50,000 dollars a year, and treated "predicted yes" as the favourable decision. The gap in approval rates fell from 0.186 to 0.018 for about 1.9 points of accuracy, and roughly 2.7 men lost approval for every woman who gained it. All five methods I tested reduced the total number of favourable decisions, by 8 to 22 percent, and none closed the gap mainly by helping the disadvantaged group.</p>
-            <p class="for-eng"><span class="run">For engineers.</span> In-processing methods only (the training data is never changed), on the Adult Census Income data, using the exponentiated-gradient reduction with demographic parity and equalized odds constraints, five seeds. Further results: the fairest models lean on sex proxies more, fixing sex leaves a 9 times larger gap at sex by race (0.020 against 0.178), and loosening the constraint does not change who pays. A test suite of 77 checks ties the numbers in the write-up to the data.</p>
+            <p>I used US census data, where a program predicts whether a person earns over 50,000 dollars a year, and treated "predicted yes" as the favourable decision. The gap in approval rates fell from 0.186 to 0.018 (0 means equal) for about 1.9 points of accuracy out of 100, and roughly 2.7 men lost approval for every woman who gained it (worked out run by run, so it differs a little from 909 over 316). All five methods I tested reduced the total number of favourable decisions, by 8 to 22 percent, and none closed the gap mainly by helping the disadvantaged group.</p>
+            <p class="for-eng"><span class="run">For engineers.</span> In-processing methods only (the training data is never changed), on the Adult Census Income data, using the exponentiated-gradient reduction with demographic parity and equalised odds constraints, five seeds. Further results: the fairest models lean on sex proxies more, fixing sex leaves a 9 times larger gap at sex by race (0.020 against 0.178), and loosening the constraint does not change who pays. A test suite of 77 checks ties the numbers in the write-up to the data.</p>
           </details>
           <p class="more"><a href="https://github.com/Dheirav/who-pays-for-fairness">Code and write-up on GitHub</a></p>
         </section>
@@ -223,7 +223,7 @@
             <ul class="tags"><li class="stamp">Rebuilt after an audit</li><li>DeepFakeDetector</li><li>Python and PyTorch</li><li>2026</li></ul>
           </header>
           <p class="mix-plain">A program that says whether an image is a real photo, made by AI, or a real photo edited by AI.</p>
-          <p class="mix-finding">My first model scored about 89 percent by recognising where the files came from. Rebuilt without that shortcut it gets 80.4 percent, and 72.3 percent on image generators it never saw.</p>
+          <p class="mix-finding">My first model scored about 89 percent only because it learned which source each file came from, not what a fake looks like. Rebuilt without that shortcut it scores 80.4 percent, and 72.3 percent on pictures from AI image makers it had never seen.</p>
           <p class="mix-try">Two pictures, one is fake. Which one?</p>
           <div class="device"><div class="bezel"><div class="screen mix-screen" data-game="fake"><p class="mix-loading">Reading the cartridge...</p></div></div></div>
           <p class="mix-credit">The real photos are public domain (CC0), from Wikimedia Commons. The AI pictures I made myself with Stable Diffusion 1.5.</p>
@@ -234,24 +234,24 @@
             <svg class="iso" viewBox="0 0 300 230" role="img" aria-label="Four isometric slabs showing accuracy. Press the gold key, or the button below, to rebuild the model: two new slabs rise, lower than the first two."></svg>
             <div class="fig-bot"><span class="fig-hint">Press the gold key</span><span class="fig-read" aria-live="polite"></span></div>
             <div class="screen-row"><button class="screen-btn primary fig-btn" type="button">Rebuild without the shortcut</button></div>
-            <p class="caption">The two left slabs are almost the same height. That is the finding. The 80.4 is slightly optimistic, because the best training round was picked on the same test set. The 72.3 is recall on generators the model never saw.</p>
+            <p class="caption">The two left slabs are almost the same height. That is the finding. The 72.3 is the share of AI pictures it caught from image makers it had never seen.</p>
           </div></div>
         </div>
           </details>
-          <p class="mix-honest"><strong>The honest part.</strong> <span>The 80.4 is slightly optimistic, and I have tested only one outside photo, which it got wrong.</span></p>
+          <p class="mix-honest"><strong>The limit.</strong> <span>The 80.4 is slightly optimistic, because I picked the best training round using the same pictures I then scored it on. On 102 of my own phone photos, assumed to be real, it flagged about a third as fake or edited, and I do not yet know why.</span></p>
           <details class="eng">
             <summary>More detail</summary>
             <p><span class="run">Think of it like</span> a student who scores 89 percent on a test by recognising which textbook each question came from, not by understanding the subject. Give them questions from a new book and the score falls.</p>
-            <p>It is also built to say "I can't tell": above a confidence line of 90 percent it answers 56 percent of the time and is right 94 percent of those answers.</p>
-            <p><span class="run">More that went wrong or is missing.</span></p>
+            <p>It is also built to say "I can't tell": it only answers when it is at least 90 percent sure. That happens 56 percent of the time, and when it does answer it is right 94 percent of the time.</p>
+            <p><span class="run">More that went wrong, or is missing</span></p>
             <ul class="honest">
-            <li>The 80.4 percent is slightly optimistic, because the best training round was chosen using that same test set. The 72.3 percent figure on unseen generators is clean.</li>
+            <li>The 72.3 percent figure on unseen generators is clean.</li>
             <li>It confuses real and edited images about a quarter of the time each way.</li>
             <li>Compression hurts it: 83 percent on clean images, 68 percent after a small low-quality resize, and 61 percent after heavier compression.</li>
-            <li>I have tested only one ordinary photo from outside any dataset, and it was wrongly called edited. One photo is an anecdote. I still need thirty or more.</li>
-            <li>It is overconfident: it averages 86 percent confidence for 80 percent accuracy.</li>
+            <li>On 102 photos from my own phones (2010 to 2026, assumed real), it called 69 percent real and flagged the other 32, 27 of them as edited. The photos came from many devices and years, so I cannot yet say what they have in common.</li>
+            <li>It is overconfident: on average it says it is 86 percent sure, but it is right 80 percent of the time.</li>
           </ul>
-            <p class="for-eng"><span class="run">For engineers.</span> A frozen CLIP ViT-B/16 at 448 pixels with a four-block mask decoder and a small classifier, trained on 4,500 images per class from OpenSDI sd15 shards re-encoded to 512 pixel JPEG q90. 95 percent intervals: accuracy 0.791 to 0.816, held-out mean recall 0.708 to 0.737. Expected calibration error 0.060. A model that fine-tuned more of the network scored higher in distribution (0.9015) but lower on unseen generators (0.657), which is the shortcut returning. A smooth-patch augmentation was worse everywhere and is kept as a negative result. 82 commits, 16 test files.</p>
+            <p class="for-eng"><span class="run">For engineers.</span> A frozen CLIP ViT-B/16 at 448 pixels with a four-block mask decoder and a small classifier, trained on 4,500 images per class from OpenSDI sd15 shards re-encoded to 512 pixel JPEG q90. 95 percent intervals: accuracy 0.791 to 0.816, held-out mean recall 0.708 to 0.737. Expected calibration error 0.060. A model that fine-tuned more of the network scored higher in distribution (0.9015) but lower on unseen generators (0.657), which is the shortcut returning. A smooth-patch augmentation was worse everywhere and is kept as a negative result.</p>
           </details>
           <p class="more"><a href="https://github.com/Dheirav/DeepFakeDetector">Code on GitHub</a></p>
         </section>
@@ -262,15 +262,15 @@
             <ul class="tags"><li class="stamp">Built, used daily</li><li>ThirstTrap</li><li>Kotlin</li><li>2026</li></ul>
           </header>
           <p class="mix-plain">An Android plant diary that tells you when a pot needs water by weighing it, like judging a shopping bag by how heavy it feels, not by the date.</p>
-          <p class="mix-finding">Weigh the pot now and then and it draws the drying line and reads off the day it will need water. Try the panel.</p>
+          <p class="mix-finding">On my own plants, replaying 98 past predictions (2 December 2026), its typical error was 0.6 days. Watering on the best fixed calendar was off by 1.2 days.</p>
           <p class="mix-try">Dry the pot a day at a time, then water it.</p>
           <div class="device"><div class="bezel"><div class="screen mix-screen" data-game="thirst"><p class="mix-loading">Reading the cartridge...</p></div></div></div>
-          <p class="mix-honest"><strong>The honest part.</strong> <span>It works but is not free of defects, and I am its only regular user.</span></p>
+          <p class="mix-honest"><strong>The limit.</strong> <span>The 0.7 days comes from replaying past readings. Nobody has yet watched the app say "four days" ahead of time and counted four days, and it is one person's plants. I am its only regular user.</span></p>
           <details class="eng">
             <summary>More detail</summary>
-            <p>Add a weighing taken with water sitting in the saucer: the ordinary method gets pulled off course, while the robust one barely moves. The readings in the demo are made up and say so.</p>
-            <p>A twelve-agent review in September found 21 problems and all of them are fixed. There is no account and no server, and nothing about how you use it leaves the phone.</p>
-            <p class="for-eng"><span class="run">For engineers.</span> Kotlin, Jetpack Compose and Room. A pot loses weight roughly steadily between waterings, so two anchors (the weight just after watering and the weight when it truly needs water) pin a line, and the slope of recent readings gives the day. About fifty lines of arithmetic, no machine learning. The robust fit is Theil-Sen, which one bad reading does not bend. 102 features built or closed, 357 JVM tests on 29 Nov 2026, database schema version 15. 269 commits in 12 weeks.</p>
+            <p>Add a weighing taken with water sitting in the saucer: a plain best-fit line gets pulled off course, while the method the app uses barely moves. The readings in the demo are made up and say so.</p>
+            <p>A review by twelve AI reviewers in September found 21 findings (19 distinct), and all are fixed. There is no account and no server, and nothing about how you use it leaves the phone.</p>
+            <p class="for-eng"><span class="run">For engineers.</span> Kotlin, Jetpack Compose and Room. A pot loses weight roughly steadily between waterings, so two anchors (the weight just after watering and the weight when it truly needs water) pin a line, and the slope of recent readings gives the day. About fifty lines of arithmetic, no machine learning. The robust fit is Theil-Sen, which one bad reading does not bend. 357 JVM tests on 29 Nov 2026.</p>
           </details>
           <p class="more"><a href="https://github.com/Dheirav/ThirstTrap">Code on GitHub</a></p>
         </section>
@@ -284,12 +284,12 @@
           <p class="mix-finding">It reads the tab by watching the video. On four clips that show only tab, which I checked by hand, it found 312 of 316 notes and invented none.</p>
           <p class="mix-try">Tap the lanes in time with the falling notes.</p>
           <div class="device"><div class="bezel"><div class="screen mix-screen" data-game="ukulele"><p class="mix-loading">Reading the cartridge...</p></div></div></div>
-          <p class="mix-honest"><strong>The honest part.</strong> <span>That score only covers videos that show tab alone. On videos with sheet music above the tab, I found later that it can print a wrong sheet and still report a good score, so do not trust it there yet.</span></p>
+          <p class="mix-honest"><strong>The limit.</strong> <span>That score only covers videos that show tab alone. On videos with sheet music above the tab, it can print a wrong sheet and still report a good score.</span></p>
           <details class="eng">
             <summary>More detail</summary>
             <p><span class="run">Think of it like</span> this: tab is the ukulele's version of sheet music, with four lines for the four strings and a number showing where to press. The program reads those numbers off the video the way you would, and takes the timing from the highlight the tab player moves across the page.</p>
-            <p>It works on screen recordings of tab players, which is what most of these lessons are. On pages that mix notation with tab it refused two of four videos, and printed the other two with a good score although the notes were wrong: the number 1 on the strings was missing or read as 3. A fix is planned. I built it mostly in a week in August 2026 and have not changed it since.</p>
-            <p class="for-eng"><span class="run">For engineers.</span> A pipeline that downloads with yt-dlp (ranking formats by resolution and bitrate, not codec, because low bitrate smears thin string lines), detects paged against scrolling tab videos, segments pages, recognises the fret digits against reference glyphs rendered in the font identified for each video, and takes timing from the measure highlight. Output is a PDF or JSON sheet. 199 tests passed at the last handover. 58 commits.</p>
+            <p>It works on screen recordings of tab players. In a later test on four public-domain tunes with sheet music above the tab, it refused two and printed the other two with a good score although the notes were wrong: the number 1 on the strings was missing or read as 3. I have not fixed this yet. I built it mostly in a week in August 2026.</p>
+            <p class="for-eng"><span class="run">For engineers.</span> A pipeline that downloads with yt-dlp (ranking formats by resolution and bitrate, not codec, because low bitrate smears thin string lines), detects paged against scrolling tab videos, segments pages, recognises the fret digits against reference glyphs rendered in the font identified for each video, and takes timing from the measure highlight. Output is a PDF or JSON sheet.</p>
           </details>
           <p class="more"><a href="https://github.com/Dheirav/UkuleleTabsMaker">Code on GitHub</a></p>
         </section>
@@ -303,17 +303,17 @@
         <h2 id="record-h">Open source and work</h2>
         <div class="record-list">
           <div>
-            <h3>Observal, open source</h3>
-            <p class="when">Ten merged pull requests, September to October 2026</p>
-            <p>Observal is a registry for coding-agent resources with more than 4,000 GitHub stars. My changes: input validation that answers 422 instead of 500, single sign-on for the command line with Google and GitHub, report fixes, test coverage and an integration guide.</p>
-            <p>I also designed and built the animated status mascot for Axl, a terminal coding agent, which was merged upstream.</p>
+            <h3>Agentic Resource Registry, open source</h3>
+            <p class="when">Ten accepted changes (merged pull requests), September to October 2026</p>
+            <p>Agentic Resource Registry (formerly Observal) is a shared catalogue of tools for AI coding assistants. I also designed its logo. My accepted changes: stricter checks on what users send, so a bad request gets a clear error instead of a crash; a way to log in with Google or GitHub from its command-line tool; fixes to its reports; more tests; and a setup guide.</p>
+            <p>I also designed and built the animated status mascot for Axl, an AI coding assistant that runs in a text window. The Axl team accepted it into their project.</p>
             <p><a href="https://github.com/AgenticResourceRegistry/AgenticResourceRegistry/pulls?q=is%3Apr+author%3ADheirav+is%3Amerged">See the merged pull requests</a></p>
           </div>
           <div>
             <h3>Wells Fargo, Hyderabad</h3>
             <p class="when">Technology Program Intern, summer 2026</p>
-            <p>I built a data verification tool now in production use by one team, a pipeline that turns raw JSON payloads into a normalised schema with automated checks, an analytics platform with a natural-language-to-query interface, and an MCP server that finds when a job can run.</p>
-            <p>I received a pre-placement offer.</p>
+            <p>I built four things there. A data verification tool, now in production use by one team. A pipeline that takes messy raw data and puts it into one fixed, checked format. An analytics tool where you ask questions in plain English and get data back. A small service that works out when a scheduled job can run.</p>
+            
           </div>
         </div>
       </div>
@@ -321,7 +321,7 @@
 
     <section class="codex" id="codex" aria-labelledby="codex-h">
       <h2 id="codex-h">Everything else I have built</h2>
-      <p class="intro">The six above are the ones I would show first. These are the rest, in plain words, each with a link to its code.</p>
+      <p class="intro">These are the rest, in plain words, each with a link to its code.</p>
         <div class="device codex-device"><div class="bezel"><div class="codex-host" data-component="codex"></div></div></div>
       <div class="codex-fallback"><div class="codex-group">
           <h3>Apps you can use</h3>
@@ -352,7 +352,7 @@
               <p>A digital Brass: Birmingham with computer players. Five tuning gains vanished on new games, so the bot that ships is the plain rule-based one.</p>
             </li>
             <li>
-              <div class="c-name"><span class="c-kind">A clock made of a cellular automaton</span><a href="https://github.com/Dheirav/ConwayClock">ConwayClock</a></div>
+              <div class="c-name"><span class="c-kind">A clock built from a grid of living cells</span><a href="https://github.com/Dheirav/ConwayClock">ConwayClock</a></div>
               <p>A working clock built inside Conway's Game of Life, a grid of cells that live and die by simple rules, running as a Windows wallpaper.</p>
             </li>
             <li>
@@ -366,7 +366,7 @@
           <ul class="codex-list">
             <li>
               <div class="c-name"><span class="c-kind">A news-briefing writer</span><a href="https://github.com/Dheirav/NewsLetterScrapper">NewsLetterScrapper</a></div>
-              <p>Reads 40 news feeds, groups articles about the same story and writes a short analysis with an AI model on my own computer, so no article text goes to an outside company.</p>
+              <p>Reads 38 news feeds, groups articles about the same story and writes a short analysis with an AI model on my own computer, so no article text goes to an outside company.</p>
             </li>
             <li>
               <div class="c-name"><span class="c-kind">A speech-to-text tool</span><a href="https://github.com/Dheirav/AudioTranscriber">AudioTranscriber</a></div>
@@ -396,7 +396,7 @@
       <div class="outside-grid">
         <div>
           <h3>Board games</h3>
-          <p>I like strategy games, Brass: Birmingham most of all. I wrote a rules engine and computer players for it. I tried tuning them against themselves, but the gains vanished on new games, so the plain rule-based player is the one that ships. <a href="https://github.com/Dheirav/BrassBot">BrassBot</a></p>
+          <p>I like strategy games, Brass: Birmingham most of all. I wrote a rules engine and computer players for it. <a href="https://github.com/Dheirav/BrassBot">BrassBot</a></p>
         </div>
         <div>
           <h3>Plants</h3>
@@ -410,7 +410,7 @@
               <img src="versions/assets/axl/axl-idle-still.png" width="520" height="300" alt="Axl, a pixel axolotl mascot that I animated. It reacts to what a coding assistant is doing." loading="lazy">
               <div class="mix-axl-chips" role="group" aria-label="What the mascot is reacting to"><button type="button" class="k-chip" data-state="idle" data-cap="Nothing has happened for a while, so it falls asleep and blows bubbles." aria-pressed="true">Idle</button><button type="button" class="k-chip" data-state="waking" data-cap="A session starts or comes back. It sits up and rubs its eye." aria-pressed="false">Waking</button><button type="button" class="k-chip" data-state="thinking" data-cap="A message was sent and the assistant is working out a reply. A question mark floats above it." aria-pressed="false">Thinking</button><button type="button" class="k-chip" data-state="typing" data-cap="You are typing. Its hands tap along with you." aria-pressed="false">Typing</button><button type="button" class="k-chip" data-state="success" data-cap="A task finished. It cheers." aria-pressed="false">Success</button><button type="button" class="k-chip" data-state="error" data-cap="Something failed. It flashes, drops to the floor and loses its tail, which regrows when it retries." aria-pressed="false">Error</button></div>
             </div>
-            <figcaption><span class="mix-axl-cap" aria-live="polite">Nothing has happened for a while, so it falls asleep and blows bubbles.</span> This is the mascot for Axl, a coding assistant that runs in the terminal. <strong>Local copy only:</strong> the base art is a purchased pack (Pop Shop Packs) whose licence has not been cleared for publishing here.</figcaption>
+            <figcaption><span class="mix-axl-cap" aria-live="polite">Nothing has happened for a while, so it falls asleep and blows bubbles.</span> This is the mascot for Axl, an AI coding assistant that runs in a text window.</figcaption>
           </figure>
         </div>
       </div>
@@ -440,6 +440,6 @@
   <script src="versions/games/ukulele/ukulele.js" defer></script>
   <script src="versions/games/chess/chess.js" defer></script>
   <script src="versions/components/codex/codex.js" defer></script>
-  <script src="versions/mix/mix.js?v=1796229809" defer></script>
+  <script src="versions/mix/mix.js?v=1796231670" defer></script>
 </body>
 </html>

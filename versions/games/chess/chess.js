@@ -1361,7 +1361,7 @@
       function stripInfo(colour) {
         if (st.mode === 'replay') {
           var botColour = replayData && replayData.bot === 'black' ? 1 : 0;
-          if (colour === botColour) return { name: 'The real bot', sub: replayData ? String(replayData.botRating) : '', kind: 'engine' };
+          if (colour === botColour) return { name: 'The real bot', sub: replayData ? replayData.botRating + ' that day' : '', kind: 'engine' };
           return { name: 'A Lichess bot', sub: replayData ? replayData.opponent.replace(/^.*rated /, '') : '', kind: 'engine' };
         }
         var isYou = colour === me();

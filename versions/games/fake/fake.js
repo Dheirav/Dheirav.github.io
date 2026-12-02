@@ -208,7 +208,7 @@
           h("li", {}, [h("span", { class: "k-small", text: "Detector" }), h("span", { class: "g-fake-big k-num", text: state.det + " of " + total })])
         ]),
         h("p", { text: "Eight pairs is a tiny sample: one pair moves a score by 12.5 points. People get this wrong, and so does the detector." }),
-        h("p", { class: "k-small", text: "Its published figures (" + f.source_date + "): right on " + (f.in_distribution_accuracy * 100).toFixed(1) + " percent of its own test pictures, slightly optimistic because those pictures also chose its best training round, and " + (f.heldout_mean_recall * 100).toFixed(1) + " percent on average for AI tools it had never seen." }),
+        h("p", { class: "k-small", text: "Its published figures (" + f.source_date + "): right on " + (f.in_distribution_accuracy * 100).toFixed(1) + " percent of its own test pictures, slightly optimistic, and " + (f.heldout_mean_recall * 100).toFixed(1) + " percent on average for AI tools it had never seen." }),
         h("p", { class: "k-small", text: "These pairs lean in its favour: every AI picture was made with " + data.generator + ", the tool it was trained on. The real photos are from a public photo site and were shrunk to the same size, so a difference in how the two kinds of file were made could be helping it. I did not test that. It counts as right on a pair when it rates the AI picture more likely AI-made. Its confidence numbers run higher than its real hit rate." }),
         h("details", { class: "g-fake-details" }, [h("summary", { class: "k-body", text: "Pair by pair" }), table]),
         again

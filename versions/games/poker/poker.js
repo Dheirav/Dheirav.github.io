@@ -698,7 +698,7 @@
 
     function strengthSentence() {
       var c = cfg.claims;
-      return 'In the repo\u2019s tests it won ' + c.vs_random + ' and ' + c.vs_always_call + ' big blinds per 100 hands against random and always-call players, and beat two learned bots. All were programs, not people.';
+      return 'All of its tests were against other programs, not people.';
     }
 
     /* ---------- intro ---------- */
@@ -748,7 +748,7 @@
       var ul = el$('ul', 'g-poker-list k-small');
       [
         'One player deals and posts a small bet, the other posts a bigger one, and they swap every hand.',
-        'One raise per street, as the strategy was trained. After a raise you can only fold or call.',
+        'One raise per round of betting, as the strategy was trained. After a raise you can only fold or call.',
         'Both stacks reset to ' + (cfg.stack / cfg.big_blind) + ' big blinds every hand.',
         'A bet between its sizes is read as a mix of the two nearest.',
         'It does not see your cards or learn from you.'
@@ -1029,7 +1029,7 @@
       row.appendChild(rb);
       controls.appendChild(row);
       if (!info) {
-        var why = el$('p', 'k-small', 'No re-raise: one raise per street.');
+        var why = el$('p', 'k-small', 'No re-raise: one raise per round of betting.');
         why.id = 'g-poker-noraise';
         controls.appendChild(why);
       }

@@ -470,7 +470,7 @@
       });
       t.appendChild(tb);
       screen.appendChild(h("div", { class: "g-fair-tablewrap" }, t));
-      screen.appendChild(h("p", { class: "k-small", text: "Yes means approved. Truth is real income over 50,000. Model is without the rule, Model, rule is with it." }));
+      screen.appendChild(h("p", { class: "k-small", text: "Yes means approved. Truth is real income over 50,000. The Model column is without the fairness rule, and the Model, rule column is with it." }));
 
       screen.appendChild(h("p", { class: "k-body k-num", text:
         "Approved with the rule: " + g1.women + " of " + groupSize("woman") + " women and " + g1.men + " of " + groupSize("man") + " men. It rejected " + qMissed + " of the " + qTotal + " who really earn over 50,000. Six people are too few to show a pattern, so the study's numbers come next." }));
@@ -504,7 +504,7 @@
         h("li", {}, Math.abs(s.total_favourable_change_pct_this_method) + " percent fewer approvals in total. Across five fixes the drop was " +
           Math.round(Math.abs(s.total_favourable_change_pct_range_all_five[0])) + " to " + Math.round(Math.abs(s.total_favourable_change_pct_range_all_five[1])) + " percent, and none mainly helped the group behind.")
       ));
-      screen.appendChild(h("p", { class: "k-small", text: "One dataset, one model type, one rule. Figures are five-run averages from the study's docs 04 and 05. Not peer reviewed. Approval means the model predicting high income." }));
+      screen.appendChild(h("p", { class: "k-small", text: "One dataset, one model type, one rule. Figures are five-run averages from the study's write-up. Approval means the model predicting high income." }));
       var row = h("div", { class: "g-fair-row g-fair-nav" },
         btn("Back", function () { go("res2"); }),
         btn("Play again", function () { restart(); root.querySelector(".g-fair-h").focus({ preventScroll: true }); }, "k-btn--primary")
