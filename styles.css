@@ -103,14 +103,18 @@ a {
   position: absolute;
   left: var(--gutter);
   top: -80px;
-  background: var(--ink);
-  color: #fff;
+  /* fixed colours, not --ink: in dark mode --ink is light, and the link text fell to 1.8 to 1 on focus */
+  background: #11141c;
+  color: #f6f4f0;
   padding: 10px 16px;
   border-radius: 6px;
   z-index: 10;
 }
 .skip:focus {
   top: 12px;
+  color: #f6f4f0;
+  outline: 2px solid #f6f4f0;
+  outline-offset: 2px;
 }
 @media (hover: hover) and (pointer: fine) {
   .skip:hover {

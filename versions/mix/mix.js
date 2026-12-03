@@ -54,10 +54,10 @@
     text.textContent = full;
     scene.classList.remove("talking");
   }
-  function say(s) {
+  function say(s, silent) {
     clearInterval(timer);
     full = s;
-    live.textContent = s;   // screen readers get each line; the dialogue box itself is decorative
+    if (!silent) live.textContent = s;   // screen readers get each line; the dialogue box itself is decorative
     if (reduced) { text.textContent = s; return; }
     let n = 0;
     typing = true;
@@ -68,6 +68,65 @@
       text.textContent = s.slice(0, n);
       if (n >= s.length) finishTyping();
     }, 16);
+  }
+
+  /* ---------- the character answers what you do ---------- */
+  // Every game already keeps a polite live region for screen readers. The character reads the short, useful
+  // lines of it aloud, so the box does not still say "Pick a level" after you have moved. Next, Back or another
+  // cartridge brings the scripted lines back. Each filter returns the line to say, or null to stay quiet.
+  const oneLine = (t, max) => {
+    t = (t || "").replace(/\s+/g, " ").trim();
+    if (!t) return null;
+    if (t.length <= (max || 90)) return t;
+    const s = t.split(/(?<=[.!?])\s/)[0];
+    return s.length <= (max || 90) ? s : null;
+  };
+  const REACT = {
+    chess(t) {
+      if (/^(Game started|Took the move back|Engine:|Your move)/.test(t) || /checkmate|stalemate|draw|resign|wins|won|lost/i.test(t)) return oneLine(t);
+      return null;
+    },
+    poker: (t) => oneLine(t),
+    thirst: (t) => oneLine(t),
+    fairness(t) {
+      const m = t.match(/(\d+) of (\d+) women approved(\d+) of (\d+) men approved(.*)/);
+      return m ? "Women " + m[1] + " of " + m[2] + " approved, men " + m[3] + " of " + m[4] + ". " + m[5].trim() : null;
+    },
+    fake(t) {
+      const m = t.match(/Pair (\d+) of (\d+), you have (\d+)/);
+      return m && (+m[3] > 0 || +m[1] > 1) ? "Pair " + m[1] + " of " + m[2] + ". You have " + m[3] + " right so far." : null;
+    },
+    ukulele(t) {
+      if (/^Run started/.test(t)) return "Go. Tap the lanes in time.";
+      const m = t.match(/Song complete\. (\d+) percent\. You hit (\d+) of (\d+) notes/);
+      return m ? "Song over. You hit " + m[2] + " of " + m[3] + " notes, " + m[1] + " percent." : null;
+    },
+  };
+  function watchGame(host, panelIndex) {
+    const filter = REACT[host.dataset.game];
+    if (!filter || !window.MutationObserver) return;
+    let t = 0;
+    new MutationObserver((records) => {
+      if (panelIndex !== cur) return;
+      let last = "";
+      records.forEach((r) => {
+        const n = r.target.nodeType === 1 ? r.target : r.target.parentElement;
+        const lv = n && n.closest('[aria-live], [role="status"]');
+        if (lv && host.contains(lv)) last = lv.textContent;
+        // a live region that arrives with its text already in it (the fairness meter) is an added node, not a change inside one
+        r.addedNodes.forEach((a) => {
+          if (a.nodeType !== 1) return;
+          const own = a.matches('[aria-live], [role="status"]') ? a : a.querySelector('[aria-live], [role="status"]');
+          if (own && own.textContent.trim()) last = own.textContent;
+        });
+      });
+      if (!last) return;
+      clearTimeout(t);
+      t = setTimeout(() => {
+        const line = filter(last.replace(/\s+/g, " ").trim());
+        if (line && line !== full) { say(line, true); dialog.dataset.count = ""; hint.textContent = data[cur].name + ", reacting to your play."; }
+      }, 140);
+    }).observe(host, { subtree: true, childList: true, characterData: true });
   }
 
   /* ---------- games ---------- */
@@ -82,6 +141,7 @@
         if (!mod || !mod.mount) throw new Error("module missing");
         host.textContent = "";   // the games expect an empty screen
         mod.mount(host);
+        watchGame(host, panels.findIndex((p) => p.contains(host)));
       }
     } catch (err) {
       host.innerHTML = '<p class="mix-missing">This part did not load. Reload the page, or use the code link below.</p>';
@@ -215,7 +275,7 @@
     const atStart = i === 0 && p === 0;
     if (atStart && document.activeElement === backBtn) nextBtn.focus();   // a disabled button would drop focus to the page
     backBtn.disabled = atStart;
-    dialog.dataset.count = (p + 1) + "/" + data[i].pages.length;
+    dialog.dataset.count = "Next " + (p + 1) + "/" + data[i].pages.length;
     hint.textContent = data[i].name + ", line " + (p + 1) + " of " + data[i].pages.length + ".";
   }
 
@@ -257,11 +317,18 @@
   // a tap on the dialogue box also moves on, as a convenience; the Next button is the real control
   dialog.addEventListener("click", next);
 
-  const fromHash = panels.findIndex((p) => "#" + p.id.replace(/^panel-/, "") === location.hash);
+  // #plants and #chess work as well as the internal ids (#thirsttrap, #chessbot): people type the cartridge label, not the id
+  const ALIAS = { chess: "chessbot", poker: "nashforge", plants: "thirsttrap", plant: "thirsttrap", fake: "deepfake", "fake-images": "deepfake", fakeimages: "deepfake", uke: "ukulele" };
+  const hashIndex = () => {
+    const h = location.hash.replace(/^#/, "").toLowerCase();
+    const id = ALIAS[h] || h;
+    return panels.findIndex((p) => p.id.replace(/^panel-/, "") === id);
+  };
+  const fromHash = hashIndex();
   select(fromHash >= 0 ? fromHash : 0, { hash: fromHash >= 0 });
   // a link such as #fairness, on load or from inside the page, opens that cartridge and brings it into view
   const openFromHash = () => {
-    const k = panels.findIndex((p) => "#" + p.id.replace(/^panel-/, "") === location.hash);
+    const k = hashIndex();
     if (k >= 0 && k !== cur) select(k, { hash: false });
     if (k >= 0) { const w = document.getElementById("work"); if (w) w.scrollIntoView({ behavior: smooth, block: "start" }); }
   };

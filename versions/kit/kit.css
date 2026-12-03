@@ -71,6 +71,8 @@
   transition: transform 140ms var(--k-ease), background-color 160ms var(--k-ease);
 }
 .k-chip:active { transform: scale(0.97); }
+/* chips are 36 px for a mouse; a thumb needs 44 */
+@media (pointer: coarse) { .k-chip { min-height: 44px; } }
 .k-chip[aria-pressed="true"], .k-chip.is-selected { background: var(--k-white); color: var(--k-black); border-color: var(--k-white); }
 @media (pointer: coarse) { .k-chip { min-height: 44px; } }
 

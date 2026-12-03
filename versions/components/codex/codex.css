@@ -95,7 +95,8 @@
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
   margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--g-codex-line);
 }
-.g-codex-nav .k-btn { min-width: 100px; }
+/* The nav is only 185 px wide at 320 px and 232 px at 768 px (the detail pane is a narrow column there). Two fixed 100 px buttons plus the count pushed Next 6 to 14 px past the edge, so the buttons may shrink from 100 px instead. */
+.g-codex-nav .k-btn { flex: 0 1 100px; min-width: 0; padding-inline: 12px; }
 .g-codex-count { white-space: nowrap; text-align: center; }
 
 /* Short fade and rise when the selection changes: under 200 ms, ease-out. */
